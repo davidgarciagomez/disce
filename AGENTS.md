@@ -13,6 +13,7 @@ No las copies aquí: se editan en un solo lugar.
 - Para repartir trabajo en paralelo, cada asistente usa su propia rama y se unen al final.
 
 ## Estado actual
-- El asistente de IA de la página (`js/asistente.js`) ya está publicado, pero falta desplegar la
-  función `supabase/functions/asistente` en Supabase con el secreto `GROQ_API_KEY`.
+- "Pregúntame" (`js/asistente.js`) usa respuestas preparadas de `data/contenido.js`, **sin IA**.
+  La función `supabase/functions/asistente` quedó guardada para más adelante y la página no la usa.
+- Las ilustraciones y las tarjetas de enlace se generan con los scripts de `herramientas/`.
 - Las claves y contraseñas las escribe David; nunca van en el código.
