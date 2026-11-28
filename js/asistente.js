@@ -53,17 +53,17 @@
   boton.type = "button";
   boton.setAttribute("aria-expanded", "false");
   boton.setAttribute("aria-controls", "asistPanel");
-  boton.append(rino("asist-btn__rino"), el("span", "asist-btn__txt", "Pregúntame"));
+  boton.append(rino("asist-btn__rino"), el("span", "asist-btn__txt", "Pregúntale a Disco"));
 
   const panel = el("section", "asist-panel");
   panel.id = "asistPanel";
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Preguntas sobre disce");
+  panel.setAttribute("aria-label", "Pregúntale a Disco, el asistente de disce");
 
   const cabecera = el("header", "asist-head");
   const titulos = el("div");
-  titulos.append(el("strong", "", "Pregúntame"), el("small", "", "Respuestas al instante"));
+  titulos.append(el("strong", "", "Pregúntale a Disco"), el("small", "", "Respuestas al instante"));
   const cerrar = el("button", "asist-close", "×");
   cerrar.type = "button";
   cerrar.setAttribute("aria-label", "Cerrar");
@@ -144,7 +144,7 @@
   }
 
   function saludo() {
-    burbuja("bot", "¡Hola! Pregúntame por los cursos, precios, el computador que necesitas o cómo inscribirte.");
+    burbuja("bot", "¡Hola! Soy Disco. Pregúntame por los cursos, precios, el computador que necesitas o cómo inscribirte.");
     sugerencias(temas.slice(0, 4));
   }
 
