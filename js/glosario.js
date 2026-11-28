@@ -12,7 +12,7 @@
   if (!lista.length || !main || !("showPopover" in HTMLElement.prototype)) return;
 
   // No se tocan enlaces, botones, títulos, formularios ni el carrusel
-  const FUERA = "a, button, summary, h1, h2, h3, label, nav, select, textarea, script, .carousel, .badge, .termino";
+  const FUERA = "a, button, summary, h1, h2, h3, label, nav, select, textarea, script, .carousel, .temas, .badge, .termino";
   const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   const tarjeta = document.createElement("div");

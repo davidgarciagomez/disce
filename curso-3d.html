@@ -95,7 +95,7 @@
   </section>
 
   <!-- ================= VIDEO INTRODUCTORIO ================= -->
-  <section class="section sec sec--tint" id="video">
+  <section class="section sec sec--tint curso-video" id="video">
     <div class="wrap">
       <p class="eyebrow">Video introductorio</p>
       <h2>Antes de empezar</h2>
@@ -106,15 +106,14 @@
         </div>
       </div>
 
-      <div class="temas" id="temas" hidden>
-        <div class="temas__head">
-          <h3 id="temasTitulo">Lo que verás en el curso</h3>
-          <div class="temas__botones">
-            <button class="temas__btn" type="button" data-mover="-1" aria-label="Ver temas anteriores">‹</button>
-            <button class="temas__btn" type="button" data-mover="1" aria-label="Ver más temas">›</button>
-          </div>
+      <div class="temas" id="temas" role="region" aria-roledescription="carrusel" aria-labelledby="temasTitulo" hidden>
+        <h3 id="temasTitulo">Lo que verás en el curso</h3>
+        <ul class="temas__pista" tabindex="0" id="temasPista" aria-label="Temas: usa las flechas del teclado"></ul>
+        <div class="temas__botones">
+          <button class="temas__btn" type="button" data-mover="-1" aria-label="Tema anterior">‹</button>
+          <button class="temas__btn temas__btn--pausa" type="button" data-pausa></button>
+          <button class="temas__btn" type="button" data-mover="1" aria-label="Tema siguiente">›</button>
         </div>
-        <ul class="temas__pista" id="temasPista" tabindex="0" aria-labelledby="temasTitulo"></ul>
       </div>
     </div>
   </section>
@@ -185,6 +184,7 @@
 <script src="js/auth.js"></script>
 <script src="js/ajustes.js"></script>
 <script src="js/asistente.js"></script>
+<script src="js/temas-carrusel.js"></script>
 <script src="js/curso.js"></script>
 <script src="js/glosario.js"></script>
 </body>
