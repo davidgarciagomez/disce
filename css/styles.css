@@ -1022,3 +1022,19 @@ html[data-theme="dark"] .course-card .course-card__media img { filter: none; }
 .tema__texto { margin: 0 6px; font-size: 14px; line-height: 1.5; color: var(--gris); }
 html[data-theme="dark"] .tema { background: rgba(16,18,58,.74); }
 html[data-theme="dark"] .tema__num, html[data-theme="dark"] .temas__btn { color: #8EA3FF; }
+
+/* En pantallas anchas se ven todos los temas completos; en celular se deslizan */
+.temas__pista { scrollbar-width: none; }
+.temas__pista::-webkit-scrollbar { display: none; }
+@media (min-width: 700px) {
+  .temas__botones { display: none; }
+  .temas__pista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding: 0; }
+  /* El último nivel ocupa toda la fila, con la imagen al lado del texto */
+  .tema:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 14px; padding-bottom: 10px; }
+  .tema:last-child:nth-child(odd) .tema__arte { grid-row: 1 / -1; }
+}
+@media (min-width: 940px) {
+  .temas__pista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tema:last-child:nth-child(odd) { grid-column: auto; display: block; padding-bottom: 16px; }
+  .tema:last-child:nth-child(3n+1) { grid-column: 1 / -1; display: grid; padding-bottom: 10px; }
+}
