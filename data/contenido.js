@@ -59,8 +59,7 @@ window.DISCE = {
   carrusel: [
     { escena: "nivel",   alt: "Nivel de videojuego en 3D con un personaje, monedas y una meta", logo: "assets/img/Unity-logo.png",  kicker: "Motor de juegos",  titulo: "Unity",             texto: "Aquí construyes los juegos del curso: escenas, físicas, animaciones y más." },
     { escena: "modelos", alt: "Figuras 3D modeladas en Blender sobre una base iluminada",       logo: "assets/img/blender_logo.png", kicker: "Modelado 3D",      titulo: "Blender",           texto: "Para modelar personajes y objetos cuando des el salto al 3D." },
-    { escena: "pixel",   alt: "Escena de plataformas en pixel art",                             pixelado: true,                    kicker: "Arte para juegos", titulo: "Pixel art",         texto: "Personajes, escenarios y objetos dibujados píxel a píxel." },
-    { escena: "control", alt: "Control de videojuegos en 3D",                                                                      kicker: "Hecho en clase",   titulo: "Juegos de alumnos", texto: "Muy pronto: capturas de los juegos creados por los estudiantes." }
+    { escena: "pixel",   alt: "Escena de plataformas en pixel art",                             pixelado: true,                    kicker: "Arte para juegos", titulo: "Pixel art",         texto: "Personajes, escenarios y objetos dibujados píxel a píxel." }
   ],
 
   /* ---------- Cursos: video introductorio y ruta de niveles ----------
