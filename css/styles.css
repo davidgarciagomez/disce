@@ -1076,3 +1076,9 @@ html[data-theme="dark"] .back-link { color: #8EA3FF; }
 .video-rino--junto { display: block; position: relative; z-index: 1; width: clamp(110px, 16vw, 190px); height: auto; margin: -70px max(0px, calc(50% - 540px)) -20px auto; pointer-events: none; filter: drop-shadow(0 16px 20px rgba(0,3,61,.45)); animation: levitar 6s ease-in-out infinite; }
 @media (max-width: 700px) { .video-rino--junto { margin: -10px auto 0; } }
 @media (prefers-reduced-motion: reduce) { .video-rino--junto { animation: none; } }
+
+/* Sección de cursos del inicio centrada (antes quedaba espacio libre a la derecha) */
+#ruta .wrap { text-align: center; }
+#ruta .eyebrow { display: flex; justify-content: center; }
+#ruta .lead { margin-left: auto; margin-right: auto; }
+#ruta .courses { margin-left: auto; margin-right: auto; text-align: left; }
