@@ -1033,3 +1033,14 @@ html[data-theme="dark"] .tema__num, html[data-theme="dark"] .temas__btn { color:
 .curso-video .wrap > .eyebrow { display: flex; justify-content: center; }
 .curso-video .wrap > h2 { text-align: center; }
 .curso-video .video-frame { margin-left: auto; margin-right: auto; }
+
+/* Portada del curso: texto a la izquierda e ilustración a la derecha */
+.course-hero__split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 4vw, 48px); }
+.course-hero__arte { width: 100%; height: auto; filter: drop-shadow(0 30px 34px rgba(0,3,61,.35)); animation: levitar 7s ease-in-out infinite; }
+@media (max-width: 860px) {
+  .course-hero__split { grid-template-columns: 1fr; }
+  .course-hero__arte { max-width: 440px; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .course-hero__arte { animation: none; } }
+@keyframes levitar { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(8px); } }
+html[data-theme="dark"] .back-link { color: #8EA3FF; }
