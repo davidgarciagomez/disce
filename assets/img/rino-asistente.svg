@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Rinoceronte de disce con diadema de asistente">
+  <!-- Rino de disce, versión vectorial de prueba (diseño propio) -->
+  <defs>
+    <clipPath id="circulo"><circle cx="120" cy="120" r="118"/></clipPath>
+  </defs>
+  <g clip-path="url(#circulo)">
+    <rect width="240" height="240" fill="#E9E3FF"/>
+
+    <!-- Camisa de trabajo -->
+    <path d="M42 240c2-38 34-60 78-60s76 22 78 60z" fill="#0033FF"/>
+    <path d="M96 183l24 30 24-30c-7-3-15-4-24-4s-17 1-24 4z" fill="#F4F1FF"/>
+    <path d="M113 203h14l5 37h-24z" fill="#00033D"/>
+
+    <!-- Orejas -->
+    <path d="M62 82C48 62 46 38 54 26c16 4 32 20 36 40z" fill="#8F7BF5" stroke="#00033D" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M178 82c14-20 16-44 8-56-16 4-32 20-36 40z" fill="#8F7BF5" stroke="#00033D" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M67 70c-8-13-10-27-8-34 9 5 18 14 22 26z" fill="#FFCCF2"/>
+    <path d="M173 70c8-13 10-27 8-34-9 5-18 14-22 26z" fill="#FFCCF2"/>
+
+    <!-- Cabeza -->
+    <path d="M120 44c46 0 72 32 72 76 0 46-30 74-72 74s-72-28-72-74c0-44 26-76 72-76z" fill="#8F7BF5" stroke="#00033D" stroke-width="4"/>
+
+    <!-- Hocico -->
+    <ellipse cx="120" cy="153" rx="58" ry="39" fill="#A996FA" stroke="#00033D" stroke-width="4"/>
+    <ellipse cx="98" cy="150" rx="4.5" ry="6.5" fill="#4B3AB8"/>
+    <ellipse cx="142" cy="150" rx="4.5" ry="6.5" fill="#4B3AB8"/>
+    <path d="M99 170c12 13 30 13 42 0" fill="none" stroke="#00033D" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Cuernos -->
+    <path d="M110 122c1-20 5-36 10-42 5 6 9 22 10 42-6 5-14 5-20 0z" fill="#FFF1D6" stroke="#00033D" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M113 75c1-9 4-17 7-20 3 3 6 11 7 20-4 3-10 3-14 0z" fill="#FFF1D6" stroke="#00033D" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- Ojos y mejillas -->
+    <ellipse cx="85" cy="102" rx="14" ry="16" fill="#FFFFFF" stroke="#00033D" stroke-width="3.5"/>
+    <ellipse cx="155" cy="102" rx="14" ry="16" fill="#FFFFFF" stroke="#00033D" stroke-width="3.5"/>
+    <circle cx="87" cy="104" r="8" fill="#00033D"/>
+    <circle cx="153" cy="104" r="8" fill="#00033D"/>
+    <circle cx="90" cy="100" r="2.8" fill="#FFFFFF"/>
+    <circle cx="156" cy="100" r="2.8" fill="#FFFFFF"/>
+    <ellipse cx="68" cy="127" rx="9" ry="6" fill="#FFCCF2"/>
+    <ellipse cx="172" cy="127" rx="9" ry="6" fill="#FFCCF2"/>
+
+    <!-- Diadema con micrófono -->
+    <path d="M47 112C42 62 74 36 120 36s78 26 73 76" fill="none" stroke="#00033D" stroke-width="9" stroke-linecap="round"/>
+    <rect x="32" y="100" width="26" height="46" rx="12" fill="#00033D"/>
+    <rect x="182" y="100" width="26" height="46" rx="12" fill="#00033D"/>
+    <rect x="38" y="110" width="8" height="26" rx="4" fill="#6FE3FF"/>
+    <rect x="194" y="110" width="8" height="26" rx="4" fill="#6FE3FF"/>
+    <path d="M45 144c2 28 22 42 48 42" fill="none" stroke="#00033D" stroke-width="6" stroke-linecap="round"/>
+    <rect x="89" y="178" width="26" height="15" rx="7.5" fill="#00033D"/>
+    <circle cx="106" cy="185.5" r="3" fill="#6FE3FF"/>
+  </g>
+</svg>

@@ -37,6 +37,13 @@
   const src = embedUrl(curso.video);
   if (src) {
     $("#introVideo").innerHTML = `<iframe src="${esc(src)}" title="Video introductorio del curso ${esc(nombreCurso)}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+    // El rino se queda: se asoma al lado del video
+    const rino = document.createElement("img");
+    rino.className = "video-rino--junto";
+    rino.src = "assets/img/mascota-rino.webp";
+    rino.alt = "";
+    rino.width = rino.height = 900;
+    $("#introVideo").after(rino);
   }
 
   /* ---------- Ruta de niveles (cada nivel se despliega) ---------- */

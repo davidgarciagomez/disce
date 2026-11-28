@@ -19,6 +19,15 @@
     return n;
   };
 
+  // El rino, vectorial, con su diadema de asistente
+  const rino = (clase) => {
+    const i = el("img", clase);
+    i.src = "assets/img/rino-asistente.svg";
+    i.alt = "";
+    i.width = i.height = 240;
+    return i;
+  };
+
   // ---------- Buscar la respuesta ----------
   // Sin tildes, sin signos y en minúsculas
   const limpiar = (s) => " " + String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ]+/g, " ").trim() + " ";
@@ -44,7 +53,7 @@
   boton.type = "button";
   boton.setAttribute("aria-expanded", "false");
   boton.setAttribute("aria-controls", "asistPanel");
-  boton.append(el("span", "asist-btn__spark", "?"), el("span", "asist-btn__txt", "Pregúntame"));
+  boton.append(rino("asist-btn__rino"), el("span", "asist-btn__txt", "Pregúntame"));
 
   const panel = el("section", "asist-panel");
   panel.id = "asistPanel";
@@ -58,7 +67,7 @@
   const cerrar = el("button", "asist-close", "×");
   cerrar.type = "button";
   cerrar.setAttribute("aria-label", "Cerrar");
-  cabecera.append(titulos, cerrar);
+  cabecera.append(rino("asist-head__rino"), titulos, cerrar);
 
   const log = el("div", "asist-log");
   log.setAttribute("role", "log");
