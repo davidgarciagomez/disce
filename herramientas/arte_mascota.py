@@ -11,7 +11,9 @@ __file__ = os.path.join(AQUI, "arte_carrusel.py")
 exec(fuente.split("\nnivel()\nmodelos()\ncontrol()")[0])
 
 R = math.radians
-PIEL, PANZA, OSCURO, CUERNO = "#8F7BF5", "#C9BCFF", "#4B3AB8", "#FFF1D6"
+# Colores del rino del logo oficial (la piel un poco más clara: las luces lilas la oscurecen)
+PIEL, PANZA, LOMO, CUERNO, ROSADO, PIES, OJO = "#F2E6FE", "#FBF6FF", "#A48AFF", "#A48AFF", "#FA9CC9", "#0427F7", "#040A3B"
+OSCURO = OJO
 
 
 def capsula(desde, hasta, radio, color):
@@ -40,6 +42,8 @@ s.cycles.samples = 128
 esfera((0, 0, -0.55), 1.15, PIEL, escala=(1.0, 0.92, 1.05))
 esfera((0, -0.55, -0.7), 0.78, PANZA, escala=(0.95, 0.72, 1.05))
 
+esfera((0, 0.5, -0.2), 0.86, LOMO, escala=(1.0, 0.6, 1.0))
+
 # Cabeza y hocico
 esfera((0, -0.1, 1.05), 1.12, PIEL, escala=(1.08, 0.95, 0.96))
 esfera((0, -0.98, 0.68), 0.74, PIEL, escala=(1.12, 0.86, 0.78))
@@ -51,23 +55,23 @@ for i in range(25):
     x = u * 0.30
     z = 0.40 + 0.10 * u * u
     f = math.sqrt(max(0.0, 1 - (x / 0.829) ** 2 - ((z - 0.68) / 0.577) ** 2))
-    esfera((x, -0.98 - 0.636 * f - 0.008, z), 0.028, NOCHE)
+    esfera((x, -0.98 - 0.636 * f - 0.008, z), 0.028, OJO)
 
 # Cuernos
-cono((0, -1.45, 1.25), 0.24, 0.72, CUERNO, rot=(R(24), 0, 0))
-cono((0, -1.12, 1.72), 0.14, 0.34, CUERNO, rot=(R(14), 0, 0))
+cono((0, -1.55, 1.32), 0.28, 0.98, CUERNO, rot=(R(20), 0, 0))
+cono((0, -1.12, 1.74), 0.15, 0.36, ROSADO, rot=(R(14), 0, 0))
 
 # Orejas
 for lado in (-1, 1):
     cono((lado * 0.82, 0.05, 2.02), 0.30, 0.68, PIEL, rot=(0, R(lado * 28), 0))
-    cono((lado * 0.80, -0.17, 1.99), 0.17, 0.44, ROSA, rot=(R(6), R(lado * 28), 0))
+    cono((lado * 0.80, -0.17, 1.99), 0.17, 0.44, ROSADO, rot=(R(6), R(lado * 28), 0))
 
 # Ojos grandes con brillo y mejillas
 for x in (-0.46, 0.46):
     esfera((x, -1.02, 1.33), 0.25, BLANCO, escala=(1, 0.7, 1.1), rugoso=0.2)
-    esfera((x * 0.96, -1.19, 1.32), 0.14, NOCHE, escala=(1, 0.65, 1.1), rugoso=0.1)
+    esfera((x * 0.96, -1.19, 1.32), 0.14, OJO, escala=(1, 0.65, 1.1), rugoso=0.1)
     esfera((x * 0.96 + 0.05, -1.30, 1.39), 0.045, BLANCO, brillo=1.5)
-    esfera((x * 1.75, -0.95, 0.80), 0.16, ROSA, escala=(1, 0.45, 0.65))
+    esfera((x * 1.75, -0.95, 0.80), 0.16, ROSADO, escala=(1, 0.45, 0.65))
 
 # Audífonos de gamer
 toro((0, 0.05, 1.25), 1.2, 0.09, NOCHE, rot=(R(90), 0, 0))
@@ -78,9 +82,9 @@ for lado in (-1, 1):
 # Patas y pies
 for lado in (-1, 1):
     capsula((lado * 0.62, -0.2, -1.2), (lado * 0.72, -0.5, -1.65), 0.38, PIEL)
-    esfera((lado * 0.74, -0.78, -1.72), 0.34, PIEL, escala=(1.05, 1.15, 0.7))
+    esfera((lado * 0.74, -0.78, -1.72), 0.34, PIES, escala=(1.05, 1.15, 0.7))
     for dx in (-0.17, 0.0, 0.17):
-        esfera((lado * 0.74 + dx, -1.13, -1.76), 0.07, CUERNO)
+        esfera((lado * 0.74 + dx, -1.13, -1.76), 0.07, PANZA)
 
 # Brazos sosteniendo un control; uno saluda
 capsula((-0.88, -0.15, -0.25), (-0.62, -1.0, -0.7), 0.24, PIEL)

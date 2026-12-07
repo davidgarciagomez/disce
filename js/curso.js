@@ -40,7 +40,7 @@
     // El rino se queda: se asoma al lado del video
     const rino = document.createElement("img");
     rino.className = "video-rino--junto";
-    rino.src = "assets/img/mascota-rino.webp";
+    rino.src = "assets/img/mascota-rino.webp?v=2";
     rino.alt = "";
     rino.width = rino.height = 900;
     $("#introVideo").after(rino);

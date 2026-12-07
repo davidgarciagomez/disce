@@ -22,7 +22,7 @@
   // El rino, vectorial, con su diadema de asistente
   const rino = (clase) => {
     const i = el("img", clase);
-    i.src = "assets/img/rino-asistente.svg";
+    i.src = "assets/img/rino-asistente.svg?v=2";
     i.alt = "";
     i.width = i.height = 240;
     return i;
