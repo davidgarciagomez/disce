@@ -8,7 +8,9 @@ Sitio publicado en https://disce-two.vercel.app (repo `davidgarciagomez/disce`).
 - Habla siempre en español, claro y sin tecnicismos innecesarios.
 - No le pidas permiso para cada cambio: trabaja directo y al final resume qué cambió.
 - Nunca escribas contraseñas, claves de aplicación ni códigos de verificación: eso lo hace él.
-- No toques el logo (cubo lima + wordmark con píxel en la "i") hasta que David mande el final.
+- El logo es el rinoceronte + "disce" que entregó el diseñador (`assets/img/logo-disce.webp` para
+  modo claro y `logo-disce-oscuro.webp` para oscuro). No lo redibujes ni lo cambies sin que David lo pida.
+- La mascota se llama **Disco** (rinoceronte). Referencias: `assets/img/rino-asistente.svg` y `mascota-rino.webp`.
 - No le gustan los bloques rosados ni los recuadros con bordes gruesos.
 - Textos amigables y elegantes a la vez, como un sitio serio. No prometer cupos, fechas,
   certificados ni alianzas con universidades.
@@ -32,7 +34,6 @@ Sitio publicado en https://disce-two.vercel.app (repo `davidgarciagomez/disce`).
 
 ## Diseño
 - Paleta: #F2E6EE, #FFCCF2, #977DFF, #0033FF, #0600AB, #00033D (variables en `css/styles.css`).
-  El lima #C6F432 es solo del logo.
 - Fuente: Space Grotesk. Estilo medio futurista con brillos azules y tarjetas tipo vidrio.
 - Si usas la skill ui-ux-pro-max o taste-skill, adapta sus resultados a CSS normal y a esta paleta.
 

@@ -1,7 +1,7 @@
 /* =========================================================
    disce · estilos v5 — paleta "Gradient" (lila → azul eléctrico → azul noche)
    #F2E6EE · #FFCCF2 · #977DFF · #0033FF · #0600AB · #00033D
-   El logo conserva su lima hasta tener la versión final.
+   Logo: rinoceronte + disce (assets/img/logo-disce*.webp), entregado por el diseñador.
    ========================================================= */
 
 :root {
@@ -94,7 +94,6 @@ p { margin: 0 0 14px; }
 }
 .header__inner { width: min(100% - 40px, var(--max)); margin-inline: auto; height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 48px; }
-.brand__cube { width: 26px; height: 30px; }
 .nav { display: flex; gap: 2px; }
 .nav a { text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 12px; border-radius: 999px; color: var(--texto); transition: background .2s, color .2s; }
 .nav a:hover { background: var(--azul-claro); color: var(--azul-noche); }
@@ -702,7 +701,6 @@ html[data-theme="dark"] .menu-toggle,
 html[data-theme="dark"] .settings__btn { background: var(--superficie); }
 html[data-theme="dark"] .menu-toggle span { background: var(--texto); }
 html[data-theme="dark"] .settings__panel { background: var(--superficie); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
-html[data-theme="dark"] .brand__cube polygon[stroke="#16161A"] { stroke: #F2E6EE; }
 @media (max-width: 1120px) { html[data-theme="dark"] .nav { background: rgba(7, 8, 38, .98); } }
 
 /* Botones */
@@ -1082,3 +1080,10 @@ html[data-theme="dark"] .back-link { color: #8EA3FF; }
 #ruta .eyebrow { display: flex; justify-content: center; }
 #ruta .lead { margin-left: auto; margin-right: auto; }
 #ruta .courses { margin-left: auto; margin-right: auto; text-align: left; }
+
+/* ---------- Logo (rinoceronte + disce) ---------- */
+.logo { display: block; width: auto; max-width: none; }
+.brand .logo { height: 40px; }
+.logo--pie { height: 30px; }
+html[data-theme="dark"] .logo--claro, html:not([data-theme="dark"]) .logo--oscuro { display: none; }
+@media (max-width: 400px) { .brand .logo { height: 32px; } }

@@ -17,6 +17,7 @@ window.tarjetasDisce = async function () {
   const cargar = async (src) => { const i = new Image(); i.src = "/" + src + "?t=" + Date.now(); await i.decode(); return i; };
   await Promise.all(["500", "700"].map((p) => document.fonts.load(p + " 40px 'Space Grotesk'")));
   const F = (peso, px) => `${peso} ${px}px 'Space Grotesk'`;
+  const logo = await cargar("assets/img/logo-disce-oscuro.webp");
   const salida = {};
 
   for (const t of TARJETAS) {
@@ -59,28 +60,8 @@ window.tarjetasDisce = async function () {
     x.restore();
 
     // Logo: cubo + "disce" con el píxel lima en la i (igual que en la página, sobre fondo oscuro)
-    // Mismo cubo de la cabecera en modo oscuro (contornos claros)
-    x.save();
-    x.translate(72, 58);
-    x.scale(46 / 80, 53 / 92);
-    x.lineJoin = "round";
-    x.strokeStyle = "#F2E6EE";
-    const cara = (puntos, relleno, grosor) => {
-      const p = new Path2D("M" + puntos + "Z");
-      if (relleno) { x.fillStyle = relleno; x.fill(p); }
-      x.lineWidth = grosor;
-      x.stroke(p);
-    };
-    cara("40,4 76,24 40,44 4,24", "#C6F432", 4);
-    cara("4,24 40,44 40,88 4,68", "#16161A", 4);
-    cara("40,44 76,24 76,68 40,88", null, 6);
-    x.restore();
-    x.font = F(700, 50); x.textBaseline = "alphabetic"; x.fillStyle = "#F2E6EE";
-    x.letterSpacing = "-2.5px";
-    x.fillText("dısce", 132, 101);
-    const antesI = x.measureText("d").width, anchoI = x.measureText("ı").width;
-    x.fillStyle = "#C6F432";
-    x.fillRect(132 + antesI + anchoI / 2 - 5.5, 63, 9, 9);
+    // Logo oficial, versión para fondo oscuro
+    x.drawImage(logo, 70, 54, 260, 260 * 189 / 834);
 
     // Etiqueta, título y datos
     x.letterSpacing = "4px"; x.font = F(700, 24); x.fillStyle = "#C3B4FF";
