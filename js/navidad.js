@@ -47,45 +47,6 @@
     portada.querySelector(".hero__split").after(t);
   }
 
-  /* ---------- Gorros en las fotos de las personas ----------
-     Gorro: "Santa Claus hat" de rones (Openclipart, dominio público CC0).
-     cabeza: centro y ancho de la cabeza (fracción del ancho de la foto);
-     base: altura donde apoya el borde blanco (fracción del alto). */
-  const GORROS = [
-    { foto: "portada-senalando", cabeza: 0.35, anchoCabeza: 0.17, base: 0.175, giro: -8 },
-    { foto: "estudiante-trabajando", cabeza: 0.4, anchoCabeza: 0.155, base: 0.19, giro: -6 },
-    { foto: "estudiantes-portatil", cabeza: 0.44, anchoCabeza: 0.19, base: 0.19, giro: -10 },
-    { foto: "estudiantes-portatil", cabeza: 0.685, anchoCabeza: 0.15, base: 0.155, giro: -4 }
-  ];
-  const gorros = [];
-  GORROS.forEach((g) => {
-    const foto = document.querySelector(`img[src*="${g.foto}"]`);
-    if (!foto || !foto.parentElement) return;
-    const gorro = document.createElement("img");
-    gorro.className = "navidad-gorro";
-    gorro.src = "assets/img/navidad-gorro.svg";
-    gorro.alt = "";
-    gorro.width = 1097;
-    gorro.height = 900;
-    foto.parentElement.classList.add("con-gorro");
-    foto.after(gorro);
-    gorros.push({ g, foto, gorro });
-  });
-  // En el SVG el borde blanco ocupa el 65 % del ancho, está centrado al 37 % y su base va al 80 % del alto
-  function ubicarGorros() {
-    gorros.forEach(({ g, foto, gorro }) => {
-      const w = (foto.offsetWidth * g.anchoCabeza) / 0.65;
-      gorro.style.width = w + "px";
-      gorro.style.left = foto.offsetLeft + foto.offsetWidth * g.cabeza - w * 0.37 + "px";
-      gorro.style.top = foto.offsetTop + foto.offsetHeight * g.base - w * (900 / 1097) * 0.8 + "px";
-      gorro.style.transform = `rotate(${g.giro}deg)`;
-    });
-  }
-  gorros.forEach(({ foto }) => foto.addEventListener("load", ubicarGorros));
-  window.addEventListener("resize", ubicarGorros);
-  window.addEventListener("load", ubicarGorros);
-  ubicarGorros();
-
   /* ---------- Luces colgadas en la sección de cursos ---------- */
   const cursos = document.getElementById("ruta");
   if (cursos) {

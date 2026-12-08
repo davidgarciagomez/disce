@@ -12,3 +12,9 @@ herramientas
 .graphifyignore
 skills-lock.json
 borradores
+
+wetransfer_*
+*.zip
+*.pdf
+DIsce
+/*.png

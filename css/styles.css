@@ -1100,11 +1100,6 @@ html[data-theme="dark"] .navidad-tarjeta { box-shadow: 0 0 0 1px var(--linea), 0
 @media (max-width: 500px) { .navidad-tarjeta { margin: -24px auto 32px; } .navidad-tarjeta img { width: 96px; } .navidad-tarjeta p { font-size: 13px; } }
 @media (max-width: 420px) { .navidad-tarjeta { gap: 10px; } .navidad-tarjeta img { width: 72px; } .navidad-tarjeta strong { font-size: 16px; } }
 
-/* Gorros sobre las fotos */
-.con-gorro { position: relative; }
-.es-navidad .profe__photo { overflow: visible; }
-/* Más específico que ".cutout img" y ".profe__photo img", que si no se le aplican al gorro */
-.con-gorro > img.navidad-gorro { position: absolute; z-index: 3; display: block; height: auto; max-width: none; margin: 0; -webkit-mask-image: none; mask-image: none; animation: none; pointer-events: none; transform-origin: 50% 90%; filter: drop-shadow(0 6px 8px rgba(0,3,61,.35)); }
 
 /* Luces colgadas en cursos */
 .navidad-luces { position: relative; max-width: 960px; height: 58px; margin: 14px auto -6px; pointer-events: none; }

@@ -7,3 +7,10 @@ graphify-out/
 .cursor/
 .graphifyignore
 borradores/
+
+# Archivos personales y de trabajo que no van al sitio
+wetransfer_*
+*.zip
+*.pdf
+DIsce/
+/*.png
