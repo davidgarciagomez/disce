@@ -27,7 +27,9 @@ window.DISCE = {
     // Redes sociales: pega el enlace completo del perfil (https://...).
     // Mientras esté vacío, la tarjeta sale como "Muy pronto".
     instagram: "https://www.instagram.com/disce.academy/",
-    tiktok: ""     // ej: "https://www.tiktok.com/@disce"
+    tiktok: "",    // ej: "https://www.tiktok.com/@disce"
+    // Sitio hermano de noticias de IA (menú, pie, Comunidad y respuestas de Disco)
+    ianews: "https://ia-news-two.vercel.app/"
   },
 
   /* ---------- Base de datos de testimonios (Supabase) ----------
@@ -170,7 +172,7 @@ window.DISCE = {
   /* ---------- "Pregúntame": respuestas preparadas ----------
      "detonantes": palabras que activan la respuesta (sin importar tildes o mayúsculas).
                    Basta el comienzo: "busc" sirve para buscar y búsqueda.
-     "enlace": "whatsapp", "canal", una página ("curso-2d.html") o una sección ("#ruta"). */
+     "enlace": "whatsapp", "canal", "ianews", una página ("curso-2d.html") o una sección ("#ruta"). */
   respuestas: [
     { pregunta: "¿Dónde encuentro los cursos?", detonantes: ["curso", "busc", "busqueda", "encontr", "donde veo", "temario", "programa"],
       respuesta: "En la sección Cursos están Videojuegos 2D con Unity y Videojuegos en 3D con Unity. Entra a cada uno para ver su ruta de niveles.", enlace: "#ruta", enlaceTexto: "Ver cursos" },
@@ -196,6 +198,8 @@ window.DISCE = {
       respuesta: "Unity 6.3 LTS para los juegos y Blender 5.2 LTS para modelar en 3D. Ambos se pueden usar gratis para aprender." },
     { pregunta: "¿Puedo pedir reembolso?", detonantes: ["reembolso", "devol", "devuelv", "devuelven la plata", "retir", "retract", "cancel", "aplaz", "arrepent"],
       respuesta: "Puedes retractarte en 5 días hábiles si las clases no han empezado. Si te retiras después, pagas solo hasta donde llegaste.", enlace: "terminos.html#reembolsos", enlaceTexto: "Ver las condiciones" },
+    { pregunta: "¿Qué hay de nuevo en IA?", detonantes: ["noticia", "novedad", "nuevo en ia", "inteligencia artificial", "chatgpt", "openai", "gemini", "tecnologia", "ia news", "actualidad"],
+      respuesta: "En IA News, nuestro sitio hermano, te contamos cada día lo último en inteligencia artificial y tecnología, explicado claro.", enlace: "ianews", enlaceTexto: "Ir a IA News" },
     { pregunta: "¿Cómo los contacto?", detonantes: ["contact", "whatsapp", "correo", "email", "telefono", "numero", "hablar", "instagram", "redes"],
       respuesta: "Escríbenos por WhatsApp o al correo disce.academia@gmail.com.", enlace: "whatsapp", enlaceTexto: "Escribir por WhatsApp" }
   ],

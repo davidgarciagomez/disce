@@ -1122,3 +1122,7 @@ html[data-theme="dark"] .navidad-luces path { stroke: #4C4F8A; }
 @keyframes titilar { 0%, 100% { opacity: 1; } 50% { opacity: .45; box-shadow: 0 0 4px 1px var(--brillo); } }
 @media (prefers-reduced-motion: reduce) { .bombillo { animation: none; } }
 @media (max-width: 700px) { .navidad-luces { height: 48px; margin: 10px auto -10px; } .bombillo { top: 26px; width: 10px; height: 15px; margin-left: -5px; } }
+.red__ico--ianews { background: linear-gradient(135deg, #977DFF 0%, #0033FF 100%); color: #fff; }
+.redes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1120px) { .redes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .redes { grid-template-columns: 1fr; } }

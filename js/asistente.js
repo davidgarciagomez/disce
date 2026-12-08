@@ -116,6 +116,7 @@
     let destino = "";
     if (url === "whatsapp") destino = numero ? "https://wa.me/" + numero : "";
     else if (url === "canal") destino = /^https:\/\//i.test(canal) ? canal : "";
+    else if (url === "ianews") destino = /^https:\/\//i.test((D.contacto || {}).ianews || "") ? D.contacto.ianews : "";
     else if (/^[a-z0-9-]+\.html(#[a-z0-9-]+)?$|^#[a-z0-9-]+$/i.test(url || "")) destino = url;
     if (!destino) return;
     const a = el("a", "asist-link", texto || "Ver más");
