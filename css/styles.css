@@ -1087,3 +1087,18 @@ html[data-theme="dark"] .back-link { color: #8EA3FF; }
 .logo--pie { height: 30px; }
 html[data-theme="dark"] .logo--claro, html:not([data-theme="dark"]) .logo--oscuro { display: none; }
 @media (max-width: 400px) { .brand .logo { height: 32px; } }
+
+/* ---------- Temporada navideña (js/navidad.js) ---------- */
+.nieve { position: fixed; inset: 0; z-index: 45; pointer-events: none; } /* debajo del header (50) y de los botones flotantes (60) */
+.navidad-tarjeta { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; max-width: 560px; width: 100%; margin: -40px auto 40px; padding: 10px 52px 10px 10px; text-align: left; border-radius: 22px; background: #00033D; color: #fff; box-shadow: 0 24px 50px -24px rgba(0,3,61,.7); }
+.navidad-tarjeta img { width: 150px; height: auto; flex: none; border-radius: 14px; }
+.navidad-tarjeta strong { display: block; font-size: 18px; margin-bottom: 2px; }
+.navidad-tarjeta p { margin: 0; font-size: 14px; line-height: 1.45; color: #DDD8F6; }
+.navidad-tarjeta__cerrar { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.navidad-tarjeta__cerrar:hover { background: rgba(255,255,255,.24); }
+.navidad-tarjeta__cerrar:focus-visible { outline: 2px solid #FFCCF2; outline-offset: 2px; }
+html[data-theme="dark"] .navidad-tarjeta { box-shadow: 0 0 0 1px var(--linea), 0 24px 50px -24px rgba(0,0,0,.8); }
+.navidad-switch { width: 100%; min-height: 44px; margin-bottom: 14px; border: 0; border-radius: 999px; background: var(--azul-claro); color: var(--azul-noche); font: 600 14px var(--font); cursor: pointer; }
+.navidad-switch[aria-checked="true"] { background: var(--grad); color: #fff; box-shadow: var(--glow); }
+@media (max-width: 500px) { .navidad-tarjeta { margin: -24px auto 32px; } .navidad-tarjeta img { width: 96px; } .navidad-tarjeta p { font-size: 13px; } }
+@media (max-width: 420px) { .navidad-tarjeta { gap: 10px; } .navidad-tarjeta img { width: 72px; } .navidad-tarjeta strong { font-size: 16px; } }
