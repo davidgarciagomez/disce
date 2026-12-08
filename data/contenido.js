@@ -42,9 +42,6 @@ window.DISCE = {
      Persona señalando hacia la derecha (hacia el título), SIN fondo (PNG). */
   fotoPortada: "assets/img/portada-senalando.webp",
 
-  /* ---------- Foto del profe ---------- */
-  fotoProfe: "assets/img/profe-david.webp",
-
   /* ---------- Página del curso 2D (curso-2d.html) ----------
      video: pega aquí el enlace del video introductorio (YouTube, por ejemplo
      "https://www.youtube.com/watch?v=XXXX" o "https://youtu.be/XXXX").

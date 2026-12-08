@@ -2,6 +2,10 @@
 # Uso (desde la carpeta del proyecto):
 #   & "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P herramientas/arte_mascota.py
 # Genera assets/img/mascota-rino.webp con fondo transparente.
+# Con el argumento "navidad" (… -P herramientas/arte_mascota.py -- navidad) genera
+# assets/img/mascota-rino-navidad.webp: gorro y bufanda en vez de audífonos.
+import sys
+NAVIDAD = "navidad" in sys.argv
 import bpy, math, os
 from mathutils import Vector
 
@@ -73,11 +77,12 @@ for x in (-0.46, 0.46):
     esfera((x * 0.96 + 0.05, -1.30, 1.39), 0.045, BLANCO, brillo=1.5)
     esfera((x * 1.75, -0.95, 0.80), 0.16, ROSADO, escala=(1, 0.45, 0.65))
 
-# Audífonos de gamer
-toro((0, 0.05, 1.25), 1.2, 0.09, NOCHE, rot=(R(90), 0, 0))
-for lado in (-1, 1):
-    cilindro((lado * 1.2, 0.02, 1.12), 0.36, 0.3, NOCHE, rot=(0, R(90), 0), bisel=0.1)
-    cilindro((lado * 1.37, 0.02, 1.12), 0.2, 0.08, CIAN, rot=(0, R(90), 0), brillo=0.8)
+# Audífonos de gamer (en Navidad los cambia el gorro)
+if not NAVIDAD:
+    toro((0, 0.05, 1.25), 1.2, 0.09, NOCHE, rot=(R(90), 0, 0))
+    for lado in (-1, 1):
+        cilindro((lado * 1.2, 0.02, 1.12), 0.36, 0.3, NOCHE, rot=(0, R(90), 0), bisel=0.1)
+        cilindro((lado * 1.37, 0.02, 1.12), 0.2, 0.08, CIAN, rot=(0, R(90), 0), brillo=0.8)
 
 # Patas y pies
 for lado in (-1, 1):
@@ -101,5 +106,18 @@ esfera((0.28, -1.12, -0.82), 0.22, PIEL)
 for p, t, c in (((-2.2, 0.3, 1.9), 0.3, CIAN), ((2.25, 0.4, 1.85), 0.22, ROSA), ((-2.15, -0.3, -0.7), 0.2, "#FFD466")):
     cubo(p, (t, t, t), c, bisel=0.05, rot=(0.5, 0.5, 0.4), brillo=0.4)
 
-s.render.filepath = os.path.join(SALIDA, "mascota-rino.webp")
+if NAVIDAD:
+    ROJO, VERDE_N, NIEVE = "#E63946", "#2A9D8F", "#FFFFFF"
+    # Gorro: cono rojo inclinado con borde blanco esponjoso y pompón
+    bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=0.78, radius2=0.08, depth=1.35, location=(0.18, 0.12, 2.42), rotation=(R(-12), R(24), 0))
+    terminar(bpy.context.object, ROJO, rugoso=0.6)
+    toro((0.02, 0.0, 1.88), 0.8, 0.2, NIEVE, rot=(R(-12), R(24), 0), rugoso=0.9)
+    esfera((0.62, 0.28, 2.98), 0.2, NIEVE, rugoso=0.9)
+    # Bufanda: anillo al cuello y una punta que cuelga
+    toro((0, -0.15, 0.2), 0.98, 0.2, ROJO, rot=(R(-8), 0, 0), rugoso=0.7)
+    cubo((0.55, -1.0, -0.25), (0.34, 0.16, 0.85), ROJO, bisel=0.07, rot=(R(-6), R(10), R(-8)), rugoso=0.7)
+    for i in range(5):
+        cilindro((0.43 + i * 0.06, -1.02, -0.74), 0.022, 0.16, ROJO)
+
+s.render.filepath = os.path.join(SALIDA, "mascota-rino-navidad.webp" if NAVIDAD else "mascota-rino.webp")
 bpy.ops.render.render(write_still=True)

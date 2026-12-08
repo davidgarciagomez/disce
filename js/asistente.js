@@ -19,7 +19,8 @@
     return n;
   };
 
-  // El rino, vectorial, con su diadema de asistente
+  // El rino, vectorial, con su diadema de asistente (y gorro en temporada navideña, ver js/navidad.js)
+  const navidad = document.documentElement.classList.contains("es-navidad");
   const rino = (clase) => {
     const i = el("img", clase);
     i.src = "assets/img/rino-asistente.svg?v=2";
@@ -144,7 +145,7 @@
   }
 
   function saludo() {
-    burbuja("bot", "¡Hola! Soy Disco. Pregúntame por los cursos, precios, el computador que necesitas o cómo inscribirte.");
+    burbuja("bot", (navidad ? "¡Felices fiestas! " : "¡Hola! ") + "Soy Disco. Pregúntame por los cursos, precios, el computador que necesitas o cómo inscribirte.");
     sugerencias(temas.slice(0, 4));
   }
 

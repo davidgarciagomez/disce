@@ -346,7 +346,6 @@
     else if (urlSegura(src)) $(sel).innerHTML = `<img src="${esc(urlSegura(src))}" alt="${esc(alt)}">`;
   };
   ponerFoto("#heroPerson", D.fotoPortada, "Estudiante señalando el título de la página");
-  ponerFoto("#profePhoto", D.fotoProfe, "David A. García G., profe de disce");
 
   $("#faqList").innerHTML = (D.faq || []).map((q) => `<details><summary>${esc(q.p)}</summary><p>${esc(q.r)}</p></details>`).join("");
 

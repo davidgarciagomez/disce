@@ -4,7 +4,8 @@
    temporada: agrega ?navidad=1 a la dirección.
    - Ícono de la pestaña con Disco y su bufanda.
    - Nieve suave (se apaga en el engranaje y con "reducir movimiento").
-   - En el inicio, una tarjeta de Disco que se puede cerrar.
+   - En el inicio, una tarjeta de saludo de Disco.
+   - Luces colgadas en la sección de cursos.
    ========================================================= */
 
 (function () {
@@ -26,7 +27,7 @@
 
   /* ---------- Tarjeta de Disco en el inicio ---------- */
   const portada = document.querySelector(".hero .hero__inner");
-  if (portada && leer("disce-navidad-tarjeta") !== "cerrada") {
+  if (portada) {
     const t = document.createElement("aside");
     t.className = "navidad-tarjeta";
     t.setAttribute("aria-label", "Saludo de temporada");
@@ -41,16 +42,92 @@
     const p = document.createElement("p");
     p.textContent = "Disco ya prendió sus velitas. Que este diciembre venga lleno de luz, descanso y muchas ganas de crear.";
     texto.append(titulo, p);
-    const cerrar = document.createElement("button");
-    cerrar.type = "button";
-    cerrar.className = "navidad-tarjeta__cerrar";
-    cerrar.setAttribute("aria-label", "Cerrar saludo");
-    cerrar.textContent = "×";
-    cerrar.addEventListener("click", () => { t.remove(); guardar("disce-navidad-tarjeta", "cerrada"); });
-    t.append(img, texto, cerrar);
+    t.append(img, texto); // fijo hasta el 6 de enero
     // Después de la portada: así el título sigue siendo lo primero que se ve
     portada.querySelector(".hero__split").after(t);
   }
+
+  /* ---------- Gorros en las fotos de las personas ----------
+     Gorro: "Santa Claus hat" de rones (Openclipart, dominio público CC0).
+     cabeza: centro y ancho de la cabeza (fracción del ancho de la foto);
+     base: altura donde apoya el borde blanco (fracción del alto). */
+  const GORROS = [
+    { foto: "portada-senalando", cabeza: 0.35, anchoCabeza: 0.17, base: 0.175, giro: -8 },
+    { foto: "estudiante-trabajando", cabeza: 0.4, anchoCabeza: 0.155, base: 0.19, giro: -6 },
+    { foto: "estudiantes-portatil", cabeza: 0.44, anchoCabeza: 0.19, base: 0.19, giro: -10 },
+    { foto: "estudiantes-portatil", cabeza: 0.685, anchoCabeza: 0.15, base: 0.155, giro: -4 }
+  ];
+  const gorros = [];
+  GORROS.forEach((g) => {
+    const foto = document.querySelector(`img[src*="${g.foto}"]`);
+    if (!foto || !foto.parentElement) return;
+    const gorro = document.createElement("img");
+    gorro.className = "navidad-gorro";
+    gorro.src = "assets/img/navidad-gorro.svg";
+    gorro.alt = "";
+    gorro.width = 1097;
+    gorro.height = 900;
+    foto.parentElement.classList.add("con-gorro");
+    foto.after(gorro);
+    gorros.push({ g, foto, gorro });
+  });
+  // En el SVG el borde blanco ocupa el 65 % del ancho, está centrado al 37 % y su base va al 80 % del alto
+  function ubicarGorros() {
+    gorros.forEach(({ g, foto, gorro }) => {
+      const w = (foto.offsetWidth * g.anchoCabeza) / 0.65;
+      gorro.style.width = w + "px";
+      gorro.style.left = foto.offsetLeft + foto.offsetWidth * g.cabeza - w * 0.37 + "px";
+      gorro.style.top = foto.offsetTop + foto.offsetHeight * g.base - w * (900 / 1097) * 0.8 + "px";
+      gorro.style.transform = `rotate(${g.giro}deg)`;
+    });
+  }
+  gorros.forEach(({ foto }) => foto.addEventListener("load", ubicarGorros));
+  window.addEventListener("resize", ubicarGorros);
+  window.addEventListener("load", ubicarGorros);
+  ubicarGorros();
+
+  /* ---------- Luces colgadas en la sección de cursos ---------- */
+  const cursos = document.getElementById("ruta");
+  if (cursos) {
+    const luces = document.createElement("div");
+    luces.className = "navidad-luces";
+    luces.setAttribute("aria-hidden", "true");
+    const NS = "http://www.w3.org/2000/svg";
+    const cable = document.createElementNS(NS, "svg");
+    cable.setAttribute("viewBox", "0 0 1000 40");
+    cable.setAttribute("preserveAspectRatio", "none");
+    const camino = document.createElementNS(NS, "path");
+    camino.setAttribute("vector-effect", "non-scaling-stroke");
+    cable.append(camino);
+    luces.append(cable);
+    // En la mitad de la sección: entre el texto y las tarjetas de los cursos
+    const tarjetas = cursos.querySelector(".courses");
+    if (tarjetas) tarjetas.before(luces); else cursos.prepend(luces);
+    function colgar() {
+      const n = Math.max(5, Math.round(luces.clientWidth / 80));
+      let d = "M0 4";
+      for (let i = 0; i < n; i++) d += ` Q${(i + 0.5) * 1000 / n} 34 ${(i + 1) * 1000 / n} 4`;
+      camino.setAttribute("d", d);
+      luces.querySelectorAll(".bombillo").forEach((b) => b.remove());
+      for (let i = 0; i < n; i++) {
+        const b = document.createElement("span");
+        b.className = "bombillo bombillo--" + (i % 5);
+        b.style.left = (i + 0.5) * 100 / n + "%";
+        luces.append(b);
+      }
+    }
+    colgar();
+    let ancho = luces.clientWidth;
+    window.addEventListener("resize", () => { if (luces.clientWidth !== ancho) { ancho = luces.clientWidth; colgar(); } });
+  }
+
+  /* ---------- Disco 3D con gorro y bufanda ---------- */
+  const vestirDisco = () => document.querySelectorAll('img[src*="mascota-rino.webp"]').forEach((i) => {
+    i.src = "assets/img/mascota-rino-navidad.webp";
+    i.alt = i.alt ? "Disco, el rinoceronte de disce, con gorro y bufanda de Navidad" : "";
+  });
+  vestirDisco();
+  document.addEventListener("DOMContentLoaded", vestirDisco); // el que aparece junto al video lo crea curso.js después
 
   /* ---------- Interruptor de nieve en el engranaje ---------- */
   const calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
