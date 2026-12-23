@@ -9,8 +9,8 @@ from mathutils import Vector
 
 SALIDA = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets", "img"))
 
-LILA, AZUL, HONDO, NOCHE = "#977DFF", "#FF7A1A", "#3A2A8C", "#0B1033"
-BLANCO, ROSA, CIAN = "#FFF4E8", "#FFD7B5", "#FFB347"
+LILA, AZUL, HONDO, NOCHE = "#FFB17D", "#FF6600", "#AB4400", "#38322E"
+BLANCO, ROSA, CIAN = "#FFF8F1", "#FFE0CC", "#FFA96F"
 
 
 def lineal(hexa):
@@ -109,7 +109,7 @@ def escena(camara, objetivo, ancho):
     s.world = mundo
     mundo.use_nodes = True
     fondo = mundo.node_tree.nodes["Background"]
-    fondo.inputs["Color"].default_value = lineal("#6E5C8C")
+    fondo.inputs["Color"].default_value = lineal("#B07955")
     fondo.inputs["Strength"].default_value = 0.55
 
     cam = bpy.data.cameras.new("cam")

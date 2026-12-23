@@ -16,7 +16,7 @@ exec(fuente.split("\nnivel()\nmodelos()\ncontrol()")[0])
 
 R = math.radians
 # Colores del rino del logo oficial (la piel un poco más clara: las luces lilas la oscurecen)
-PIEL, PANZA, LOMO, CUERNO, ROSADO, PIES, OJO = "#F2E6FE", "#FBF6FF", "#A48AFF", "#A48AFF", "#FA9CC9", "#0427F7", "#040A3B"
+PIEL, PANZA, LOMO, CUERNO, ROSADO, PIES, OJO = "#FEF1E6", "#FFFAF6", "#FFB98A", "#FFB98A", "#FAC29C", "#F76504", "#36312D"
 OSCURO = OJO
 
 
@@ -107,7 +107,7 @@ for p, t, c in (((-2.2, 0.3, 1.9), 0.3, CIAN), ((2.25, 0.4, 1.85), 0.22, ROSA), 
     cubo(p, (t, t, t), c, bisel=0.05, rot=(0.5, 0.5, 0.4), brillo=0.4)
 
 if NAVIDAD:
-    ROJO, VERDE_N, NIEVE = "#E63946", "#2A9D8F", "#FFFFFF"
+    ROJO, VERDE_N, NIEVE = "#E63946", "#9D582A", "#FFFFFF"
     # Gorro: cono rojo inclinado con borde blanco esponjoso y pompón
     bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=0.78, radius2=0.08, depth=1.35, location=(0.18, 0.12, 2.42), rotation=(R(-12), R(24), 0))
     terminar(bpy.context.object, ROJO, rugoso=0.6)

@@ -23,7 +23,7 @@
   const navidad = document.documentElement.classList.contains("es-navidad");
   const rino = (clase) => {
     const i = el("img", clase);
-    i.src = "assets/img/rino-asistente.svg?v=2";
+    i.src = "assets/img/rino-asistente.svg?v=3";
     i.alt = "";
     i.width = i.height = 240;
     return i;

@@ -27,10 +27,10 @@ window.tarjetasDisce = async function () {
 
     // Fondo: azul noche a azul eléctrico, con un brillo lila detrás del arte
     let g = x.createLinearGradient(0, 0, 1200, 630);
-    g.addColorStop(0, "#0B1033"); g.addColorStop(0.62, "#1C1659"); g.addColorStop(1, "#3A2A8C");
+    g.addColorStop(0, "#38322E"); g.addColorStop(0.62, "#AB4400"); g.addColorStop(1, "#FF6600");
     x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
     g = x.createRadialGradient(900, 300, 20, 900, 300, 440);
-    g.addColorStop(0, "rgba(255,122,26,.6)"); g.addColorStop(1, "rgba(255,122,26,0)");
+    g.addColorStop(0, "rgba(255,177,125,.75)"); g.addColorStop(1, "rgba(255,177,125,0)");
     x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
 
     // Rejilla en perspectiva (como el carrusel de la portada)
@@ -38,12 +38,12 @@ window.tarjetasDisce = async function () {
     x.lineWidth = 1.5;
     for (let i = 0; i <= 7; i++) {
       const y = 480 + Math.pow(i / 7, 1.7) * 150;
-      x.strokeStyle = `rgba(255,122,26,${0.08 + i * 0.045})`;
+      x.strokeStyle = `rgba(255,177,125,${0.08 + i * 0.045})`;
       x.beginPath(); x.moveTo(0, y); x.lineTo(1200, y); x.stroke();
     }
     for (let i = -12; i <= 12; i++) {
       g = x.createLinearGradient(0, 480, 0, 630);
-      g.addColorStop(0, "rgba(255,122,26,0)"); g.addColorStop(1, "rgba(255,122,26,.4)");
+      g.addColorStop(0, "rgba(255,177,125,0)"); g.addColorStop(1, "rgba(255,177,125,.4)");
       x.strokeStyle = g;
       x.beginPath(); x.moveTo(600 + i * 45, 480); x.lineTo(600 + i * 150, 630); x.stroke();
     }
@@ -55,7 +55,7 @@ window.tarjetasDisce = async function () {
     const k = Math.min(aw / arte.naturalWidth, ah / arte.naturalHeight);
     const w = arte.naturalWidth * k, h = arte.naturalHeight * k;
     x.save();
-    x.shadowColor = "rgba(11,16,51,.65)"; x.shadowBlur = 40; x.shadowOffsetY = 26;
+    x.shadowColor = "rgba(56,50,46,.65)"; x.shadowBlur = 40; x.shadowOffsetY = 26;
     x.drawImage(arte, ax + (aw - w) / 2, ay + (ah - h) / 2, w, h);
     x.restore();
 
@@ -64,7 +64,7 @@ window.tarjetasDisce = async function () {
     x.drawImage(logo, 70, 54, 260, 260 * 189 / 834);
 
     // Etiqueta, título y datos
-    x.letterSpacing = "4px"; x.font = F(700, 24); x.fillStyle = "#FFA34D";
+    x.letterSpacing = "4px"; x.font = F(700, 24); x.fillStyle = "#FFD2B4";
     x.fillText(t.etiqueta, 74, 215);
     x.letterSpacing = "-2.5px"; x.fillStyle = "#FFFFFF";
     let tam = 80;
@@ -81,7 +81,7 @@ window.tarjetasDisce = async function () {
       x.fillStyle = "#FFFFFF"; x.fillText(chip, px + 19, 473);
       px += ancho + 12;
     }
-    x.font = F(500, 24); x.fillStyle = "#F5DCC6";
+    x.font = F(500, 24); x.fillStyle = "#F6E6D8";
     x.fillText("disce-two.vercel.app", 74, 572);
 
     salida[t.nombre] = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));

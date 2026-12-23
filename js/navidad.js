@@ -160,7 +160,7 @@
       if (c.y > lienzo.height + 10) Object.assign(c, nuevoCopo(false));
       ctx.beginPath();
       ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      ctx.fillStyle = oscuro ? `rgba(255,255,255,${c.o})` : `rgba(151,125,255,${c.o * 0.7})`;
+      ctx.fillStyle = oscuro ? `rgba(255,255,255,${c.o})` : `rgba(255,177,125,${c.o * 0.7})`;
       ctx.fill();
     }
     cuadro = requestAnimationFrame(paso);
