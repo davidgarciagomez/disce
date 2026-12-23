@@ -29,22 +29,25 @@ for ruta in lista:
     s = np.where(v > 0, d / np.maximum(v, 1e-6), 0)
     dd = np.maximum(d, 1e-6)
     tono = 60 * np.where(v == r, ((g - b) / dd) % 6, np.where(v == g, (b - r) / dd + 2, (r - g) / dd + 4))
-    zona = (tono >= 172) & (tono <= 345) & (s > 0.03)
+    zona = (tono >= 172) & (tono <= 345)
     for x0, y0, x1, y1 in ZONAS.get(nombre, []):
         zona[y0:y1, x0:x1] = False
 
-    oscuro = v < 0.45
-    gris = ~oscuro & (v < 0.9) & (s < 0.5)
-    tono2 = np.where(oscuro, 25, np.where(gris, 26, np.where(s < 0.2, 28, 24)))
-    s2 = np.where(oscuro, np.minimum(s * 0.2, 0.18), np.where(gris, s * 0.3, s))
-    v2 = np.where(oscuro, v * 0.92, v)
+    # transición continua (sin escalones, para no manchar las sombras): tono naranja fijo y,
+    # cuanto más oscuro el píxel, menos saturado (azul noche -> carbón)
+    t = np.clip((v - 0.25) / 0.45, 0, 1)
+    t = t * t * (3 - 2 * t)
+    tono2 = 24.0
+    s2 = s * (0.15 + 0.85 * t)
+    v2 = v
+    zona_peso = np.clip((s - 0.01) / 0.04, 0, 1) * zona
 
     def canal(n):
         k = (n + tono2 / 60) % 6
         return v2 * (1 - s2 * np.clip(np.minimum(k, 4 - k), 0, 1))
 
     nuevo = np.stack([canal(5), canal(3), canal(1)], axis=-1)
-    px[..., :3] = np.where(zona[..., None], nuevo, rgb)
+    px[..., :3] = rgb + (nuevo - rgb) * zona_peso[..., None]
 
     formato = {"webp": "WEBP", "png": "PNG", "jpg": "JPEG"}[ext]
     salida = bpy.data.images.new("s-" + nombre, w, h, alpha=True)
