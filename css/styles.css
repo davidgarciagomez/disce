@@ -437,7 +437,7 @@ a.free-card:hover { transform: translateY(-4px); box-shadow: var(--glow-fuerte);
 [fill="#5E86BF"] { fill: #FF7A1A; }
 .testi__stars svg[fill="#5E86BF"] { fill: #977DFF; }
 .profe__photo rect[fill="#EAF0F9"] { fill: var(--rosa-claro); }
-.hero::before { background: rgba(151,125,255,.45); }
+.hero::before { background: rgba(151,125,255,.24); }
 .hero::after { background: rgba(255,122,26,.22); }
 .counters strong, .entry__date, .eyebrow, .level__state { color: var(--acento-texto); }
 .cutout::before { background: radial-gradient(70% 70% at 30% 25%, rgba(255,215,181,.45), transparent 60%), linear-gradient(135deg, #977DFF 0%, #FF7A1A 60%, #C2410C 100%); }
@@ -936,7 +936,7 @@ html[data-theme="dark"] .asist-input { background: rgba(151,125,255,.1); }
 /* ---------- Carrusel: escenario con arte 2D y 3D (igual en claro y oscuro) ---------- */
 .slide__foto { width: 100%; height: 100%; object-fit: cover; }
 .slide__art { height: 100%; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(24px, 4vw, 48px) clamp(24px, 5vw, 64px); color: #fff;
-  background: radial-gradient(55% 75% at 74% 50%, rgba(151,125,255,.55), transparent 70%), linear-gradient(120deg, #0B1033 0%, #C2410C 70%, #FF7A1A 100%); }
+  background: radial-gradient(55% 75% at 74% 50%, rgba(255,122,26,.34), transparent 70%), linear-gradient(120deg, #0B1033 0%, #1C1659 65%, #3A2A8C 100%); }
 /* Rejilla en perspectiva, como el suelo de un editor 3D */
 .slide__art::before { content: ""; position: absolute; left: -30%; right: -30%; bottom: 0; height: 48%; transform: perspective(380px) rotateX(58deg); transform-origin: bottom;
   background-image: linear-gradient(rgba(151,125,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(151,125,255,.35) 1px, transparent 1px); background-size: 48px 48px;
@@ -1036,7 +1036,7 @@ html[data-theme="dark"] .back-link { color: #FF9B52; }
 /* ---------- Video pendiente: la mascota ---------- */
 .video-frame:has(.video-frame__empty) { aspect-ratio: auto; }
 .video-frame__empty { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 12px; min-height: 340px; padding: 28px clamp(22px, 5vw, 56px); color: #fff;
-  background: radial-gradient(45% 75% at 76% 52%, rgba(151,125,255,.75), transparent 70%), linear-gradient(120deg, #0B1033 0%, #C2410C 68%, #FF7A1A 100%); }
+  background: radial-gradient(45% 75% at 76% 52%, rgba(255,122,26,.4), transparent 70%), linear-gradient(120deg, #0B1033 0%, #1C1659 65%, #3A2A8C 100%); }
 .video-aviso__chip { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .video-aviso h3 { margin: 14px 0 10px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
 .video-aviso p { margin: 0 0 20px; font-size: 17px; color: #F5DCC6; }

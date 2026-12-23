@@ -13,7 +13,7 @@ const caja = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i 
 const dibujo = (x, y, filas, paleta) =>
   filas.forEach((f, j) => [...f].forEach((k, i) => { if (paleta[k]) punto(x + i, y + j, paleta[k]); }));
 
-const P = { n: "#00033D", h: "#0600AB", a: "#0033FF", l: "#977DFF", r: "#FFCCF2", b: "#F4F1FF", c: "#6FE3FF", o: "#FFD466", s: "#D99A2B" };
+const P = { n: "#0B1033", h: "#3A2A8C", a: "#FF7A1A", l: "#977DFF", r: "#FFD7B5", b: "#FFF4E8", c: "#FFB347", o: "#FFD466", s: "#D99A2B" };
 
 // Plataformas: borde claro arriba y tierra con textura
 function plataforma(x, y, w, h) {
