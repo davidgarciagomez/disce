@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · panel de administración (admin.html)
+   Disco Studio · panel de administración (admin.html)
    Moderar testimonios: aprobar, ocultar y eliminar.
    La seguridad real está en Supabase (supabase/admin.sql): aunque
    alguien abra esta página, la base de datos solo deja ver pendientes,

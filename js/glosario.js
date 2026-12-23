@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · palabras que se despliegan
+   Disco Studio · palabras que se despliegan
    Busca en la página las palabras de DISCE.glosario (data/contenido.js),
    las subraya con puntos y al tocarlas muestra una explicación corta.
    Se carga al final, cuando la página ya pintó su contenido.
@@ -39,7 +39,7 @@
     cerrar();
     titulo.textContent = g.titulo || boton.textContent;
     texto.textContent = g.texto;
-    // Uno ("enlace") o varios ("enlaces": [[página, texto]]), solo páginas de disce
+    // Uno ("enlace") o varios ("enlaces": [[página, texto]]), solo páginas de Disco Studio
     enlaces.textContent = "";
     (g.enlaces || (g.enlace ? [[g.enlace, g.enlaceTexto]] : [])).forEach(([url, nombre]) => {
       if (!/^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/i.test(url || "")) return;

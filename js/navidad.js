@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · temporada navideña (se activa sola por fecha)
+   Disco Studio · temporada navideña (se activa sola por fecha)
    Del 1 de diciembre al 6 de enero (Reyes). Para verla fuera de
    temporada: agrega ?navidad=1 a la dirección.
    - Ícono de la pestaña con Disco y su bufanda.
@@ -33,7 +33,7 @@
     t.setAttribute("aria-label", "Saludo de temporada");
     const img = document.createElement("img");
     img.src = "assets/img/navidad-disco-tarjeta.webp";
-    img.alt = "Disco, el rinoceronte de disce, con bufanda navideña y velitas";
+    img.alt = "Disco, el rinoceronte de Disco Studio, con bufanda navideña y velitas";
     img.width = 400;
     img.height = 239;
     const texto = document.createElement("div");
@@ -85,7 +85,7 @@
   /* ---------- Disco 3D con gorro y bufanda ---------- */
   const vestirDisco = () => document.querySelectorAll('img[src*="mascota-rino.webp"]').forEach((i) => {
     i.src = "assets/img/mascota-rino-navidad.webp";
-    i.alt = i.alt ? "Disco, el rinoceronte de disce, con gorro y bufanda de Navidad" : "";
+    i.alt = i.alt ? "Disco, el rinoceronte de Disco Studio, con gorro y bufanda de Navidad" : "";
   });
   vestirDisco();
   document.addEventListener("DOMContentLoaded", vestirDisco); // el que aparece junto al video lo crea curso.js después

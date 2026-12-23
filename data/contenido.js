@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · CONTENIDO DE LA PÁGINA
+   Disco Studio · CONTENIDO DE LA PÁGINA
    ---------------------------------------------------------
    Este es el archivo que editas para cambiar el contenido.
    Para agregar algo: copia un bloque { ... }, pégalo debajo,
@@ -18,7 +18,7 @@ window.DISCE = {
   /* ---------- Contacto y redes ---------- */
   contacto: {
     whatsapp: "573123771399",  // Solo números con código de país, ej: "573001234567"
-    // Enlace del CANAL de WhatsApp de disce (lista de espera y anuncios).
+    // Enlace del CANAL de WhatsApp de Disco Studio (lista de espera y anuncios).
     // Cuando lo tengas, pégalo aquí, ej: "https://whatsapp.com/channel/XXXXXXXX".
     // Mientras esté vacío, "Lista de espera" abre tu chat con un mensaje listo.
     // El botón flotante de WhatsApp también lleva al canal.
@@ -207,9 +207,9 @@ window.DISCE = {
   /* ---------- Palabras que se despliegan ----------
      "palabras": cómo puede aparecer escrita en la página.
      "titulo" y "texto": lo que se muestra al tocarla.
-     "enlace" (opcional): una página de disce, ej: "terminos.html#reembolsos". */
+     "enlace" (opcional): una página de Disco Studio, ej: "terminos.html#reembolsos". */
   glosario: [
-    { palabras: ["políticas de disce"], titulo: "Políticas de disce", texto: "Cómo cuidamos tus datos y cuáles son las reglas de los cursos, pagos y devoluciones.", enlaces: [["privacidad.html", "Datos personales"], ["terminos.html", "Términos y reembolsos"]] },
+    { palabras: ["políticas de Disco Studio"], titulo: "Políticas de Disco Studio", texto: "Cómo cuidamos tus datos y cuáles son las reglas de los cursos, pagos y devoluciones.", enlaces: [["privacidad.html", "Datos personales"], ["terminos.html", "Términos y reembolsos"]] },
     { palabras: ["nivel por nivel"], titulo: "Nivel por nivel", texto: "Cada curso es una ruta: en cada nivel aprendes algo y lo agregas a tu propio juego." },
     { palabras: ["estudiante a estudiante"], titulo: "De estudiante a estudiante", texto: "Quien enseña también está estudiando, así que explica con palabras cercanas lo que aprendió hace poco." },
     { palabras: ["Unity 2D", "Unity"], titulo: "Unity", texto: "El motor de videojuegos del curso: ahí armas escenas, físicas, animaciones y exportas tu juego." },
@@ -230,7 +230,7 @@ window.DISCE = {
     { palabras: ["Blend Trees"], titulo: "Blend Tree", texto: "Una forma de mezclar animaciones suavemente, por ejemplo entre caminar y correr." },
     { palabras: ["universitarios verificados", "estudiante universitario"], titulo: "Universitario verificado", texto: "Estudiante que lo demuestra con su carné o certificado de estudios vigente." },
     { palabras: ["derecho de retracto", "retractarte"], titulo: "Derecho de retracto", texto: "Puedes arrepentirte de la inscripción en los primeros 5 días hábiles, si las clases no han empezado.", enlace: "terminos.html#reembolsos", enlaceTexto: "Ver reembolsos" },
-    { palabras: ["lista de espera"], titulo: "Lista de espera", texto: "El canal de WhatsApp de disce donde avisamos cuando se abra un nuevo grupo." }
+    { palabras: ["lista de espera"], titulo: "Lista de espera", texto: "El canal de WhatsApp de Disco Studio donde avisamos cuando se abra un nuevo grupo." }
   ],
 
   /* ---------- Preguntas frecuentes ---------- */

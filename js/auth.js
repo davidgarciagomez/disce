@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · cuentas de usuario (Supabase Auth)
+   Disco Studio · cuentas de usuario (Supabase Auth)
    Se carga en todas las páginas, después de data/contenido.js
    y de la librería supabase-js. Expone window.disceAuth.
    ========================================================= */

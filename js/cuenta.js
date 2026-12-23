@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · página de cuenta (cuenta.html)
+   Disco Studio · página de cuenta (cuenta.html)
    Ingresar, crear cuenta, recuperar contraseña y cerrar sesión.
    ========================================================= */
 
@@ -18,7 +18,7 @@
   // Si cambias la política de forma importante, cambia también esta fecha.
   const POLITICA_VERSION = "2026-11-27";
 
-  // A dónde volver después de ingresar (solo páginas de disce)
+  // A dónde volver después de ingresar (solo páginas de Disco Studio)
   const nextRaw = params.get("next") || "";
   const next = /^[\w-]+\.html(#[\w-]+)?$/.test(nextRaw) ? nextRaw : "";
   const urlRetorno = location.origin + location.pathname.replace(/[^/]*$/, "") + "cuenta.html" + (next ? "?next=" + encodeURIComponent(next) : "");

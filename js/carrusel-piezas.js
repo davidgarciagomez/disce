@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · piezas del carrusel que se pueden agarrar
+   Disco Studio · piezas del carrusel que se pueden agarrar
    Cada ".slide__stage" es la zona invisible: las piezas flotan, siguen un
    poco al cursor, se arrastran, giran al lanzarlas y rebotan en los bordes.
    Las posiciones salen de js/arte-piezas.js. Se llama desde main.js con

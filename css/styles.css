@@ -1145,3 +1145,7 @@ html[data-theme="dark"] .navidad-luces path { stroke: #8A7F77; }
 .hl { background-image: linear-gradient(90deg, #FF6B0A, #C24E00); }
 html[data-theme="dark"] .hl { background-image: linear-gradient(90deg, #FF9A4D, #FF6B0A); }
 :root { --grad-hondo: linear-gradient(135deg, #2E2825 0%, #161412 100%); }
+html[data-theme="dark"] .header .settings__btn,
+html[data-theme="dark"] .header .menu-toggle { background: #FFF7F0; color: #161412; }
+.brand .logo { height: 44px; }
+@media (max-width: 400px) { .brand .logo { height: 34px; } }

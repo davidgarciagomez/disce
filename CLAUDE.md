@@ -1,6 +1,6 @@
-# disce · instrucciones para Claude Code
+# Disco Studio · instrucciones para Claude Code
 
-disce es la academia de videojuegos de David A. García G. (Cúcuta): cursos de
+Disco Studio (antes disce) es la academia de videojuegos de David A. García G. (Cúcuta): cursos de
 videojuegos 2D con Unity y 3D con Blender + Unity, para universitarios de 18 a 21 años.
 Sitio publicado en https://disce-two.vercel.app (repo `davidgarciagomez/disce`).
 
@@ -8,8 +8,8 @@ Sitio publicado en https://disce-two.vercel.app (repo `davidgarciagomez/disce`).
 - Habla siempre en español, claro y sin tecnicismos innecesarios.
 - No le pidas permiso para cada cambio: trabaja directo y al final resume qué cambió.
 - Nunca escribas contraseñas, claves de aplicación ni códigos de verificación: eso lo hace él.
-- El logo es el rinoceronte + "disce" que entregó el diseñador (`assets/img/logo-disce.webp` para
-  modo claro y `logo-disce-oscuro.webp` para oscuro). No lo redibujes ni lo cambies sin que David lo pida.
+- La marca se llama **Disco Studio** (antes "disce"). El logo es el rinoceronte del diseñador + "Disco Studio"
+  (`assets/img/logo-disco*.webp`, se generan con `herramientas/logo.js`). No lo cambies sin que David lo pida.
 - La mascota se llama **Disco** (rinoceronte). Referencias: `assets/img/rino-asistente.svg` y `mascota-rino.webp`.
 - No le gustan los bloques rosados ni los recuadros con bordes gruesos.
 - Textos amigables y elegantes a la vez, como un sitio serio. No prometer cupos, fechas,
@@ -33,8 +33,8 @@ Sitio publicado en https://disce-two.vercel.app (repo `davidgarciagomez/disce`).
 - Imágenes en WebP, con `width`/`height` y `loading="lazy"` cuando no estén arriba del todo.
 
 ## Diseño
-- Paleta: #F2E6EE, #FFCCF2, #977DFF, #0033FF, #0600AB, #00033D (variables en `css/styles.css`).
-- Fuente: Space Grotesk. Estilo medio futurista con brillos azules y tarjetas tipo vidrio.
+- Paleta "naranja y carbón": #FF6B0A, #FF8124, #B34700, #161412, #2E2825, #FFF7F0. Sin morado ni azul.
+- Fuente: Space Grotesk. Estilo medio futurista con brillos naranjas y tarjetas tipo vidrio.
 - Si usas la skill ui-ux-pro-max o taste-skill, adapta sus resultados a CSS normal y a esta paleta.
 
 ## Subagentes

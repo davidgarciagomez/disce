@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · páginas de curso (curso-2d.html y curso-3d.html)
+   Disco Studio · páginas de curso (curso-2d.html y curso-3d.html)
    Cada página indica su curso con <body data-curso="2d|3d">.
    El contenido se cambia en data/contenido.js
    ========================================================= */
@@ -175,8 +175,8 @@
   // Solo enlaces https:// (p. ej. https://whatsapp.com/channel/...)
   const canalRaw = String(contacto.canal || contacto.comunidad || "").trim();
   const canal = /^https:\/\//i.test(canalRaw) ? canalRaw : "";
-  const wa = canal || chat("Hola, quiero unirme a la lista de espera de disce.");
-  const chatDirecto = chat("Hola, tengo una pregunta sobre los cursos de disce.");
+  const wa = canal || chat("Hola, quiero unirme a la lista de espera de Disco Studio.");
+  const chatDirecto = chat("Hola, tengo una pregunta sobre los cursos de Disco Studio.");
   if (wa) document.querySelectorAll("[data-lista-espera]").forEach((a) => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
   if (wa) { $("#waFloat").href = canal || chatDirecto || wa; $("#waFloat").hidden = false; }
 

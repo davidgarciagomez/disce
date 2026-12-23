@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · detalles de movimiento (muy suaves)
+   Disco Studio · detalles de movimiento (muy suaves)
    1) Las tarjetas de curso se inclinan siguiendo el cursor (solo con mouse).
    2) Los brillos del fondo se desplazan un poco al hacer scroll.
    Con "reducir movimiento" activado no se hace nada.

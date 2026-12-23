@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · ajustes (engranaje del encabezado)
+   Disco Studio · ajustes (engranaje del encabezado)
    Tema claro/oscuro guardado en este navegador.
    Idioma: por ahora solo español (inglés próximamente).
    ========================================================= */

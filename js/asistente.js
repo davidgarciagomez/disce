@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · "Pregúntame": respuestas preparadas (sin IA)
+   Disco Studio · "Pregúntame": respuestas preparadas (sin IA)
    Botón flotante con un chat. Busca en lo que escribe la persona las
    palabras "detonantes" de cada respuesta (DISCE.respuestas, en
    data/contenido.js) y muestra la que más coincide. Todo pasa en el
@@ -60,7 +60,7 @@
   panel.id = "asistPanel";
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Pregúntale a Disco, el asistente de disce");
+  panel.setAttribute("aria-label", "Pregúntale a Disco, el asistente de Disco Studio");
 
   const cabecera = el("header", "asist-head");
   const titulos = el("div");

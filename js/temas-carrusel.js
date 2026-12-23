@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · carrusel "Lo que verás en el curso"
+   Disco Studio · carrusel "Lo que verás en el curso"
    La tarjeta del centro va grande y las de los lados más pequeñas.
    Avanza solo; se detiene al pasar el mouse, al usar el teclado, al
    tocarlo o con el botón de pausa. Se puede arrastrar o deslizar.

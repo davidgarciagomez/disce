@@ -1,6 +1,6 @@
-// disce · tarjetas de enlace (Open Graph) de 1200×630 para WhatsApp y redes
+// Disco Studio · tarjetas de enlace (Open Graph) de 1200×630 para WhatsApp y redes
 // Dibuja las tarjetas en un <canvas>. Se ejecuta en el navegador, en una página
-// de disce servida localmente: window.tarjetasDisce() devuelve { nombre: Blob JPG }.
+// de Disco Studio servida localmente: window.tarjetasDisce() devuelve { nombre: Blob JPG }.
 // Para cambiar los textos, edita la lista TARJETAS.
 window.tarjetasDisce = async function () {
   const TARJETAS = [
@@ -17,7 +17,7 @@ window.tarjetasDisce = async function () {
   const cargar = async (src) => { const i = new Image(); i.src = "/" + src + "?t=" + Date.now(); await i.decode(); return i; };
   await Promise.all(["500", "700"].map((p) => document.fonts.load(p + " 40px 'Space Grotesk'")));
   const F = (peso, px) => `${peso} ${px}px 'Space Grotesk'`;
-  const logo = await cargar("assets/img/logo-disce-oscuro.webp");
+  const logo = await cargar("assets/img/logo-disco-oscuro.webp");
   const salida = {};
 
   for (const t of TARJETAS) {
@@ -27,7 +27,7 @@ window.tarjetasDisce = async function () {
 
     // Fondo: azul noche a azul eléctrico, con un brillo lila detrás del arte
     let g = x.createLinearGradient(0, 0, 1200, 630);
-    g.addColorStop(0, "#38322E"); g.addColorStop(0.62, "#AB4400"); g.addColorStop(1, "#FF6600");
+    g.addColorStop(0, "#161412"); g.addColorStop(0.62, "#1F1B19"); g.addColorStop(1, "#2E2825");
     x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
     g = x.createRadialGradient(900, 300, 20, 900, 300, 440);
     g.addColorStop(0, "rgba(255,177,125,.75)"); g.addColorStop(1, "rgba(255,177,125,0)");
@@ -59,7 +59,7 @@ window.tarjetasDisce = async function () {
     x.drawImage(arte, ax + (aw - w) / 2, ay + (ah - h) / 2, w, h);
     x.restore();
 
-    // Logo: cubo + "disce" con el píxel lima en la i (igual que en la página, sobre fondo oscuro)
+    // Logo: cubo + "Disco Studio" con el píxel lima en la i (igual que en la página, sobre fondo oscuro)
     // Logo oficial, versión para fondo oscuro
     x.drawImage(logo, 70, 54, 260, 260 * 189 / 834);
 
@@ -82,7 +82,7 @@ window.tarjetasDisce = async function () {
       px += ancho + 12;
     }
     x.font = F(500, 24); x.fillStyle = "#F6E6D8";
-    x.fillText("disce-two.vercel.app", 74, 572);
+    x.fillText("discostudio.vercel.app", 74, 572);
 
     salida[t.nombre] = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
   }

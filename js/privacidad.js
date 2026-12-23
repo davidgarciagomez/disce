@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · página de política de datos (privacidad.html)
+   Disco Studio · página de política de datos (privacidad.html)
    Solo menú, año y enlaces de lista de espera.
    ========================================================= */
 
@@ -12,7 +12,7 @@
   const numero = contacto.whatsapp ? String(contacto.whatsapp).replace(/\D/g, "") : "";
   const canalRaw = String(contacto.canal || contacto.comunidad || "").trim();
   const canal = /^https:\/\//i.test(canalRaw) ? canalRaw : "";
-  const wa = canal || (numero ? "https://wa.me/" + numero + "?text=" + encodeURIComponent("Hola, quiero unirme a la lista de espera de disce.") : "");
+  const wa = canal || (numero ? "https://wa.me/" + numero + "?text=" + encodeURIComponent("Hola, quiero unirme a la lista de espera de Disco Studio.") : "");
   if (wa) document.querySelectorAll("[data-lista-espera]").forEach((a) => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
 
   const toggle = $("#menuToggle"), nav = $("#nav");

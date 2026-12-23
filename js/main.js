@@ -1,5 +1,5 @@
 /* =========================================================
-   disce · lógica de la página
+   Disco Studio · lógica de la página
    No necesitas editar este archivo: el contenido se cambia
    en data/contenido.js
    ========================================================= */
@@ -214,7 +214,7 @@
       { id: "ianews", nombre: "IA News", url: segura(contacto.ianews), texto: "Lo último en inteligencia artificial y tecnología, explicado claro.", accion: "Leer" }
     ];
     $("#redesLista").innerHTML = redes.map((r) => {
-      const arroba = r.id === "canal" ? "disce" : r.id === "ianews" ? "by disce" : usuario(r.url);
+      const arroba = r.id === "canal" ? "Disco Studio" : r.id === "ianews" ? "by Disco Studio" : usuario(r.url);
       const cuerpo = `
         <span class="red__ico red__ico--${r.id}">${ico[r.id]}</span>
         <span class="red__txt">
@@ -357,8 +357,8 @@
   // Solo enlaces https:// (p. ej. https://whatsapp.com/channel/...)
   const canalRaw = String(contacto.canal || contacto.comunidad || "").trim();
   const canal = /^https:\/\//i.test(canalRaw) ? canalRaw : "";
-  const wa = canal || chat("Hola, quiero unirme a la lista de espera de disce.");
-  const chatDirecto = chat("Hola, tengo una pregunta sobre los cursos de disce.");
+  const wa = canal || chat("Hola, quiero unirme a la lista de espera de Disco Studio.");
+  const chatDirecto = chat("Hola, tengo una pregunta sobre los cursos de Disco Studio.");
   if (wa) document.querySelectorAll("[data-lista-espera]").forEach((a) => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
   if (wa) {
     $("#linkWhatsapp").href = wa; $("#linkWhatsapp").hidden = false;
