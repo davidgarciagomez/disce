@@ -1123,3 +1123,26 @@ html[data-theme="dark"] .navidad-luces path { stroke: #4C4F8A; }
 .redes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1120px) { .redes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .redes { grid-template-columns: 1fr; } }
+
+/* ---------- Modo claro: el naranja manda ---------- */
+html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) .sec { background: #FFF4E8; }
+html:not([data-theme="dark"]) .hero,
+html:not([data-theme="dark"]) .sec--tint {
+  background: #FF7A1A;
+  /* dentro de las zonas naranjas todo lo que era naranja pasa a azul noche */
+  --texto: #0B1033; --gris: #241B4A; --acento-texto: #0B1033; --azul-hondo: #0B1033;
+  --linea: rgba(11,16,51,.18);
+  --grad: linear-gradient(135deg, #2A1F68 0%, #0B1033 100%); --sobre-acento: #FFF4E8;
+  --glow: 0 18px 40px -18px rgba(11,16,51,.45); --glow-fuerte: 0 22px 50px -16px rgba(11,16,51,.55);
+  color: var(--texto);
+}
+html:not([data-theme="dark"]) .hero .hl,
+html:not([data-theme="dark"]) .sec--tint .hl { background-image: linear-gradient(90deg, #3A2A8C, #0B1033); }
+html:not([data-theme="dark"]) .hero::before { background: rgba(255,214,170,.55); }
+html:not([data-theme="dark"]) .hero::after { background: rgba(255,190,120,.6); }
+html:not([data-theme="dark"]) .sec--tint::before { background: rgba(255,190,120,.45); }
+html:not([data-theme="dark"]) .header { background: rgba(255,244,232,.92); }
+/* los botones flotantes se perderían sobre el naranja */
+html:not([data-theme="dark"]) .wa-float,
+html:not([data-theme="dark"]) .asist-btn { background: linear-gradient(135deg, #2A1F68 0%, #0B1033 100%); color: #FFF4E8; }
