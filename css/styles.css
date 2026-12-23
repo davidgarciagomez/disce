@@ -524,7 +524,7 @@ a.free-card:hover { transform: translateY(-4px); box-shadow: var(--glow-fuerte);
 .testi-form > .btn--block + .btn--block { margin-top: 12px; }
 .auth-link { white-space: nowrap; }
 @media (max-width: 860px) { .auth { grid-template-columns: 1fr; } .auth-page { min-height: 0; } }
-@media (max-width: 440px) { .header .header__cta { display: none; } }
+@media (max-width: 680px) { .header .header__cta { display: none; } }
 
 /* ---------- Fotos reales (nov 2026) ---------- */
 .hero__person:has(img) { max-width: 622px; }
@@ -1149,3 +1149,11 @@ html[data-theme="dark"] .header .settings__btn,
 html[data-theme="dark"] .header .menu-toggle { background: #FFF7F0; color: #161412; }
 .brand .logo { height: 44px; }
 @media (max-width: 400px) { .brand .logo { height: 34px; } }
+
+/* Correcciones de la revisión de diseño */
+html:not([data-theme="dark"]) .carousel__btn { color: #161412; }
+.hero .counters li, html[data-theme="dark"] .hero .counters li { background: rgba(255,255,255,.08); }
+html[data-theme="dark"] .header .settings__panel { --texto: #F4EBE3; --azul-noche: #FAF5F0; --negro: #F2ECE6; --acento-texto: #FF8124; --gris: #CFC6BE; }
+html[data-theme="dark"] .header .nav a:hover { color: #161412; background: #FFF7F0; }
+.header .brand:focus-visible, .header .nav a:focus-visible, .header__actions > .btn:focus-visible,
+html[data-theme="dark"] .header .settings__btn:focus-visible, .header .settings__btn:focus-visible, .header .menu-toggle:focus-visible { outline-color: #161412; }
