@@ -1,5 +1,6 @@
 /* Disco Studio · Taller: chat grande donde Disco revisa sprites y modelos 3D.
-   Los archivos NO se suben a ningún servidor: se leen en el navegador. Todavía no hay IA conectada. */
+   Los archivos se leen en el navegador. Solo si la persona lo pide, se envía una copia pequeña del sprite
+   (o los datos del modelo) a la IA, a través de la función "taller" de Supabase. */
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -52,6 +53,55 @@
     return u;
   }
 
+  /* ---------- IA ---------- */
+  const historial = [];
+  let ocupado = false;
+  const sesion = () => window.disceAuth && window.disceAuth.client && window.disceAuth.user;
+
+  function pedirCuenta(extra) {
+    const a = el("a", "tenlace", "Ingresar o crear cuenta");
+    a.href = "cuenta.html";
+    mensaje("disco", ...(extra ? [extra] : []), "Para preguntarle a la IA necesitas iniciar sesión.", a);
+  }
+  async function preguntarIA(pregunta, imagen, respaldo) {
+    if (ocupado) return mensaje("disco", "Dame un segundo, todavía estoy pensando en lo anterior.");
+    ocupado = true;
+    const espera = mensaje("disco", "Pensando…");
+    historial.push({ role: "user", content: pregunta });
+    let respuesta = "", fallo = "";
+    try {
+      const { data, error } = await window.disceAuth.client.functions.invoke("taller", { body: { messages: historial.slice(-10), imagen } });
+      if (error) {
+        const j = error.context && error.context.json ? await error.context.json().catch(() => null) : null;
+        fallo = (j && j.error) || "La IA no está disponible ahora. Inténtalo en un momento.";
+      } else respuesta = String((data && data.reply) || "");
+    } catch (e) { fallo = "No hay conexión con la IA. Revisa tu internet."; }
+    espera.remove();
+    ocupado = false;
+    if (respuesta) { historial.push({ role: "assistant", content: respuesta }); return mensaje("disco", respuesta); }
+    historial.pop();
+    mensaje("disco", fallo || "No pude responder eso.", ...(respaldo ? [respaldo] : []));
+  }
+  function botonIA(t, fn) {
+    const b = el("button", "tchip", t);
+    b.type = "button";
+    b.addEventListener("click", () => { if (!sesion()) return pedirCuenta(); b.disabled = true; fn(); });
+    const c = el("div", "tchips");
+    c.append(b);
+    return c;
+  }
+  function reducir(origen) {            // copia de máximo 512 px; el pixel art pequeño se amplía sin suavizar
+    const mayor = Math.max(origen.width, origen.height);
+    const k = mayor > 512 ? 512 / mayor : Math.max(1, Math.floor(512 / mayor));
+    const c = el("canvas");
+    c.width = Math.max(1, Math.round(origen.width * k)); c.height = Math.max(1, Math.round(origen.height * k));
+    const x = c.getContext("2d");
+    x.imageSmoothingEnabled = k < 1;
+    x.drawImage(origen, 0, 0, c.width, c.height);
+    const png = c.toDataURL("image/png");
+    return png.length < 650000 ? png : c.toDataURL("image/jpeg", 0.85);
+  }
+
   /* ---------- Sprites (2D) ---------- */
   async function revisarImagen(archivo) {
     if (archivo.size > 10 * MB) return mensaje("disco", "Esa imagen pesa más de 10 MB. Prueba con una versión más liviana.");
@@ -84,7 +134,9 @@
     mensaje("disco", "Revisé " + archivo.name + ". Esto es lo que veo:", vistaSprite(c),
       ficha([["Tamaño", w + " × " + h + " px"], ["Peso", num(Math.max(1, Math.round(archivo.size / 1024))) + " KB"],
         ["Colores", colores.size > 4096 ? "más de 4.096" : num(colores.size)], ["Transparencia", transparentes ? "Sí" : "No"]]),
-      consejos(tips), "¿Es una hoja de animación? Escribe cuántas columnas y filas tiene y la pongo a moverse.");
+      consejos(tips), "¿Es una hoja de animación? Escribe cuántas columnas y filas tiene y la pongo a moverse.",
+      botonIA("Que Disco lo mire con IA", () => preguntarIA("Mira mi sprite (" + w + " × " + h + " px) y dime qué mejorar.", reducir(c))),
+      el("p", "tmenor", "Al pulsarlo se envía una copia de la imagen a Groq, el proveedor de IA."));
   }
 
   function vistaSprite(origen) {
@@ -184,7 +236,8 @@
     if (r.materiales > 4) tips.push("Tiene varios materiales. Unirlos en un atlas de texturas mejora el rendimiento.");
     if (r.materiales === 0) tips.push("No trae materiales: asígnale al menos uno antes de exportar.");
     tips.push("Antes de exportar, aplica las transformaciones en Blender (Ctrl + A → All Transforms).");
-    mensaje("disco", "Revisé " + archivo.name + ". Esto es lo que veo:", ficha(filas), consejos(tips));
+    mensaje("disco", "Revisé " + archivo.name + ". Esto es lo que veo:", ficha(filas), consejos(tips),
+      botonIA("Pedir consejo a la IA", () => preguntarIA("Mi modelo 3D (" + tipo + ") tiene: " + filas.map((f) => f.join(": ")).join(", ") + ". ¿Qué me recomiendas?")));
   }
 
   async function recibir(archivos) {
@@ -200,7 +253,7 @@
   const RESPUESTAS = [
     [/pixel|borros/, "Para pixel art en Unity: Filter Mode en Point, Compression en None y el mismo Pixels Per Unit en todos tus sprites."],
     [/tama[nñ]o|resoluci|medida/, "Para empezar, usa 32 × 32 o 64 × 64 px por personaje y respeta la misma escala en todo el juego."],
-    [/anima/, "En 2D empieza con 4 a 8 cuadros para caminar. Súbeme la hoja y te la muestro moviéndose."],
+    [/anim/, "En 2D empieza con 4 a 8 cuadros para caminar. Súbeme la hoja y te la muestro moviéndose."],
     [/pol[ií]gon|tri[aá]ng|pesad|optimi/, "Menos triángulos, mejor rendimiento: quita caras que no se ven y usa texturas para el detalle. Súbeme el modelo y lo reviso."],
     [/\buv\b|textur|material/, "En Blender marca los bordes con Mark Seam y luego usa U → Unwrap. Menos materiales significa un juego más rápido."],
     [/rig|hueso|esqueleto/, "Para un rig: aplica transformaciones, centra el modelo en el origen y agrega una Armature antes de pintar los pesos."],
@@ -221,7 +274,9 @@
       return mensaje("disco", "Listo, puse la animación en la vista previa de arriba.");
     }
     const r = RESPUESTAS.find(([re]) => re.test(t.toLowerCase()));
-    mensaje("disco", r ? r[1] : "Todavía no tengo esa respuesta: pronto tendré inteligencia artificial para ayudarte a fondo. Mientras tanto puedo revisar tus sprites y modelos.");
+    if (sesion()) return preguntarIA(t, undefined, r && r[1]);
+    if (r) mensaje("disco", r[1]);
+    else pedirCuenta("Esa no la tengo entre mis respuestas rápidas.");
   }
 
   form.addEventListener("submit", (e) => {

@@ -1,7 +1,7 @@
 -- =========================================================
 -- disce · asistente de IA — límite de mensajes por persona y día
 -- Ejecutar a mano en Supabase → SQL Editor (una sola vez).
--- La función "asistente" usa esto con la clave de servicio;
+-- La función "taller" usa esto con la clave de servicio;
 -- nadie desde el navegador puede leer ni escribir esta tabla.
 -- =========================================================
 

@@ -1194,3 +1194,6 @@ html[data-theme="dark"] .taller { --tfondo: #201C1A; --tburbuja: #2E2825; --ttex
 .taller__enviar { flex: none; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #FF6B0A; color: #161412; font: 700 15px var(--font); cursor: pointer; }
 .taller__nota { margin: 12px 4px 0; font-size: 14px; color: var(--gris); }
 @media (max-width: 480px) { .taller__mensajes { padding: 12px; } .tmsg__avatar { width: 30px; height: 30px; } .taller__enviar { padding: 0 14px; } }
+.tenlace { display: inline-block; padding: 6px 0; font-weight: 700; color: var(--acento-texto); }
+.tmenor { font-size: 13px; opacity: .75; }
+.tchip:disabled { opacity: .5; cursor: default; }
