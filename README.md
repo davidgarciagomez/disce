@@ -60,8 +60,8 @@ Las cuentas se crean en `cuenta.html` con nombre, correo y contraseña.
 Configuración en Supabase (una sola vez):
 1. **Authentication → Sign In / Providers → Email**: activado, con *Confirm email* activado.
 2. **Authentication → URL Configuration**:
-   - *Site URL*: `https://disce-two.vercel.app`
-   - *Redirect URLs*: `https://disce-two.vercel.app/**`
+   - *Site URL*: `https://discostudio.vercel.app`
+   - *Redirect URLs*: `https://discostudio.vercel.app/**`
 3. **Authentication → Emails → SMTP Settings**: activa *custom SMTP* (por ejemplo Gmail con
    contraseña de aplicación: host `smtp.gmail.com`, puerto `587`). Sin esto, Supabase solo envía
    correos a los miembros de tu equipo y máximo 2 por hora.
