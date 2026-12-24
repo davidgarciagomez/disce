@@ -4,12 +4,14 @@
 // Para cambiar los textos, edita la lista TARJETAS.
 window.tarjetasDisce = async function () {
   const TARJETAS = [
-    { nombre: "og-inicio", etiqueta: "ACADEMIA DE VIDEOJUEGOS", titulo: ["Crea tu primer", "videojuego"], chips: ["2D y 3D", "Desde cero", "Virtual"],
+    { nombre: "og-inicio", etiqueta: "VIDEOJUEGOS 2D Y 3D", titulo: ["Crea tu primer", "videojuego"], chips: ["2D y 3D", "Desde cero", "Virtual"],
       arte: "assets/img/carrusel-control-mando.webp", caja: [640, 150, 520, 340] },
     { nombre: "og-curso-2d", etiqueta: "CURSO 2D", titulo: ["Videojuegos 2D", "con Unity"], chips: ["7 niveles", "Virtual", "Desde cero"],
       arte: "assets/img/curso-2d.webp", caja: [590, 130, 600, 375] },
     { nombre: "og-curso-3d", etiqueta: "CURSO 3D · PRÓXIMAMENTE", titulo: ["Videojuegos 3D", "con Unity"], chips: ["Blender", "Modelado", "Virtual"],
       arte: "assets/img/curso-3d.webp", caja: [580, 100, 640, 400] },
+    { nombre: "og-taller", etiqueta: "TALLER DE DISCO", titulo: ["¿Revisamos", "tu trabajo?"], chips: ["Sprites", "Modelos 3D", "Ideas"],
+      arte: "disco2d", caja: [690, 90, 420, 472] },
     { nombre: "og-info", etiqueta: "INFORMACIÓN", titulo: ["Aprende con", "reglas claras"], chips: ["Datos personales", "Términos", "Reembolsos"],
       arte: "assets/img/nivel-2d-1.webp", caja: [640, 140, 560, 350] }
   ];
@@ -18,6 +20,15 @@ window.tarjetasDisce = async function () {
   await Promise.all(["500", "700"].map((p) => document.fonts.load(p + " 40px 'Space Grotesk'")));
   const F = (peso, px) => `${peso} ${px}px 'Space Grotesk'`;
   const logo = await cargar("assets/img/logo-disco-oscuro.webp");
+  await import("/herramientas/disco_2d.js?t=" + Date.now());
+  const disco = () => {
+    const c = document.createElement("canvas");
+    c.width = 830; c.height = 900;
+    const x = c.getContext("2d");
+    x.scale(2, 2); x.translate(5, 0); window.disco2d(x, {});
+    c.naturalWidth = 830; c.naturalHeight = 900;
+    return c;
+  };
   const salida = {};
 
   for (const t of TARJETAS) {
@@ -50,7 +61,7 @@ window.tarjetasDisce = async function () {
     x.restore();
 
     // Arte, conservando su proporción dentro de la caja
-    const arte = await cargar(t.arte);
+    const arte = t.arte === "disco2d" ? disco() : await cargar(t.arte);
     const [ax, ay, aw, ah] = t.caja;
     const k = Math.min(aw / arte.naturalWidth, ah / arte.naturalHeight);
     const w = arte.naturalWidth * k, h = arte.naturalHeight * k;

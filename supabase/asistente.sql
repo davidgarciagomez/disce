@@ -39,3 +39,40 @@ $$;
 
 revoke all on function public.asistente_contar(uuid, int) from public, anon, authenticated;
 grant execute on function public.asistente_contar(uuid, int) to service_role;
+
+-- ---------- Visitantes sin cuenta: mensajes gratis ----------
+create table if not exists public.asistente_visitantes (
+  huella   text not null,
+  dia      date not null default (now() at time zone 'America/Bogota')::date,
+  cantidad int  not null default 0,
+  primary key (huella, dia)
+);
+alter table public.asistente_visitantes enable row level security;
+revoke all on public.asistente_visitantes from anon, authenticated;
+
+create or replace function public.asistente_contar_visitante(p_huella text, p_limite int, p_global int)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_dia date := (now() at time zone 'America/Bogota')::date;
+  v_ok  int;
+begin
+  delete from public.asistente_visitantes where dia < v_dia - 7;
+  if (select coalesce(sum(cantidad), 0) from public.asistente_visitantes where dia = v_dia) >= p_global then
+    return false;
+  end if;
+  insert into public.asistente_visitantes as v (huella, dia, cantidad)
+  values (p_huella, v_dia, 1)
+  on conflict (huella, dia)
+  do update set cantidad = v.cantidad + 1
+    where v.cantidad < p_limite
+  returning 1 into v_ok;
+  return v_ok is not null;
+end;
+$$;
+
+revoke all on function public.asistente_contar_visitante(text, int, int) from public, anon, authenticated;
+grant execute on function public.asistente_contar_visitante(text, int, int) to service_role;

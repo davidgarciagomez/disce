@@ -16,7 +16,7 @@
   --azul-hondo: #AB4400;
   --azul-noche: #38322E;
   --azul-claro: #FFF2E7;
-  --azul-tinte: #F7F2F6;
+  --azul-tinte: #FFF7F0;
   --linea: rgba(255,177,125, .35);
   --acento-texto: #B34700;
   --sobre-acento: #161412;
@@ -181,7 +181,7 @@ p { margin: 0 0 14px; }
 
 .badge { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; white-space: nowrap; background: var(--azul-claro); color: var(--azul-noche); }
 .badge--lime { background: var(--grad); color: var(--sobre-acento); }
-.badge--off { background: #EEF0F4; color: #555351; }
+.badge--off { background: #F6EDE4; color: #555351; }
 
 /* ---------- ¿Por qué disce? ---------- */
 .why { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; }
@@ -552,7 +552,7 @@ a.project { text-decoration: none; }
 /* [global] Objetivos táctiles: enlaces/botones de texto quedaban en 26–36 px de alto. */
 .back-link { display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: -9px; margin-bottom: 13px; } /* mismo sitio visual, área táctil de 44 px */
 .link-btn { min-height: 44px; display: inline-flex; align-items: center; vertical-align: middle; }
-.pass__ver { min-height: 40px; min-width: 52px; font-size: 14px; }
+.pass__ver { min-height: 44px; min-width: 52px; font-size: 14px; }
 .carousel__btn { flex: none; }          /* a 360 px se encogía a 42 px de ancho */
 
 /* Menú desplegable: fondo opaco y sombra (antes se transparentaba el contenido de detrás) */
@@ -663,7 +663,7 @@ a.project { text-decoration: none; }
 .seg button[aria-checked="true"] { background: var(--grad); color: var(--sobre-acento); box-shadow: var(--glow); }
 .seg button:disabled { opacity: .55; cursor: not-allowed; }
 .seg small { font-size: 10px; font-weight: 600; letter-spacing: .02em; }
-@media (max-width: 400px) { .header__actions { gap: 6px; } .settings__btn { width: 40px; height: 40px; } }
+@media (max-width: 400px) { .header__actions { gap: 6px; } .settings__btn { width: 44px; height: 44px; } }
 
 /* ---------- Modo oscuro ---------- */
 html[data-theme="dark"] {
@@ -984,7 +984,7 @@ html[data-theme="dark"] .termino { color: #FFBB8E; }
 .sec-cta .termino, .sec-cta .termino:hover { color: #fff; text-decoration-color: #fff; }
 .glosa a { margin-right: 14px; }
 .asist-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.asist-chip { min-height: 40px; padding: 8px 14px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; color: var(--acento-texto); font: 600 13px var(--font); text-align: left; cursor: pointer; }
+.asist-chip { min-height: 44px; padding: 8px 14px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; color: var(--acento-texto); font: 600 13px var(--font); text-align: left; cursor: pointer; }
 .asist-chip:hover { background: var(--azul-claro); }
 .asist-link { display: block; margin-top: 8px; font-weight: 700; color: var(--acento-texto); }
 html[data-theme="dark"] .asist-chip, html[data-theme="dark"] .asist-link { color: #FFBB8E; }
@@ -1223,3 +1223,11 @@ html[data-theme="dark"] .ttitulo { color: #FFC499; }
 
 .taller .tenlace { display: inline-block; padding: 10px 0; }
 .tsprite__campo input { min-height: 44px; }
+
+/* ---------- Celular: toques de 44px y botón de Disco compacto ---------- */
+@media (max-width: 480px) {
+  .asist-btn__txt { display: none; }
+}
+@media (pointer: coarse), (max-width: 480px) {
+  .settings__btn, .asist-chip, .pass__ver { min-height: 44px; }
+}

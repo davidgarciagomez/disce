@@ -233,6 +233,8 @@
      ======================================================= */
   let filtro = "Todos";
   function renderFilters() {
+    const seccion = $("#proyectos");
+    if (seccion) seccion.hidden = !proyectos.length;
     const generos = ["Todos", ...new Set(proyectos.map((p) => p.genero).filter(Boolean))];
     $("#filters").innerHTML = generos.map((g) => `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g === filtro}">${esc(g)}</button>`).join("");
   }
@@ -305,7 +307,7 @@
   const sbReady = Boolean(sb.url && sb.anonKey);
   const sbHeaders = { apikey: sb.anonKey, Authorization: "Bearer " + sb.anonKey, "Content-Type": "application/json" };
   const STAR = `<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" stroke="#16161A" stroke-width="1.8" stroke-linejoin="round"/>`;
-  const stars = (n) => Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${i < n ? "#5E86BF" : "#FFFFFF"}">${STAR}</svg>`).join("");
+  const stars = (n) => Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${i < n ? "#FF8124" : "none"}">${STAR}</svg>`).join("");
 
   async function loadTestimonials() {
     if (!sbReady) return;

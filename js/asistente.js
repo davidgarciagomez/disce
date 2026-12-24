@@ -55,6 +55,7 @@
   boton.setAttribute("aria-expanded", "false");
   boton.setAttribute("aria-controls", "asistPanel");
   boton.append(rino("asist-btn__rino"), el("span", "asist-btn__txt", "Pregúntale a Disco"));
+  boton.setAttribute("aria-label", "Pregúntale a Disco");
 
   const panel = el("section", "asist-panel");
   panel.id = "asistPanel";

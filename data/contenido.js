@@ -130,32 +130,10 @@ window.DISCE = {
   ],
 
   /* ---------- Proyectos de alumnos ---------- */
-  proyectos: [
-    {
-      ejemplo: true,                       // ← bórralo en proyectos reales
-      titulo: "Nombre del juego",
-      alumno: "Nombre del alumno",
-      genero: "Puzle",
-      temas: ["Tilemaps", "UI", "Sonido"],
-      descripcion: "Una o dos frases sobre qué trata el juego y cómo se juega.",
-      aprendizaje: "Lo que el alumno cuenta que aprendió, en sus propias palabras.",
-      imagen: "",       // Portada:       "assets/img/juego1-portada.jpg"
-      antes: "",        // Primer avance: "assets/img/juego1-antes.jpg"
-      despues: "",      // Resultado:     "assets/img/juego1-final.jpg"
-      video: "",        // YouTube: "https://www.youtube.com/embed/CODIGO"
-      jugar: ""         // Link para jugarlo (itch.io, etc.)
-    },
-    {
-      ejemplo: true,
-      titulo: "Nombre del juego",
-      alumno: "Nombre del alumno",
-      genero: "Exploración",
-      temas: ["Físicas y colisiones", "Animator"],
-      descripcion: "Una o dos frases sobre qué trata el juego y cómo se juega.",
-      aprendizaje: "Lo que el alumno cuenta que aprendió, en sus propias palabras.",
-      imagen: "", antes: "", despues: "", video: "", jugar: ""
-    }
-  ],
+  // Sin proyectos publicados, la sección no se muestra. Para agregar uno, copia este molde dentro de los corchetes:
+  // { titulo: "", alumno: "", genero: "", temas: [], descripcion: "", aprendizaje: "",
+  //   imagen: "", antes: "", despues: "", video: "", jugar: "" },
+  proyectos: [],
 
   /* ---------- Bitácora de clases ---------- */
   bitacora: [
@@ -175,7 +153,7 @@ window.DISCE = {
      "enlace": "whatsapp", "canal", "ianews", una página ("curso-2d.html") o una sección ("#ruta"). */
   respuestas: [
     { pregunta: "¿Dónde encuentro los cursos?", detonantes: ["curso", "busc", "busqueda", "encontr", "donde veo", "temario", "programa"],
-      respuesta: "En la sección Cursos están Videojuegos 2D con Unity y Videojuegos en 3D con Unity. Entra a cada uno para ver su ruta de niveles.", enlace: "#ruta", enlaceTexto: "Ver cursos" },
+      respuesta: "En la sección Cursos están Videojuegos 2D con Unity y Videojuegos en 3D con Unity. Entra a cada uno para ver su ruta de niveles.", enlace: "index.html#ruta", enlaceTexto: "Ver cursos" },
     { pregunta: "¿Cuánto cuesta?", detonantes: ["precio", "cuesta", "cuanto cuesta", "valor", "vale", "pagar", "pago", "cuota", "descuento", "plata"],
       respuesta: "Curso 2D: $150.000 COP (3 cuotas de $50.000). Universitarios verificados: $120.000. Curso 3D: costará $220.000 COP (4 cuotas de $55.000) y $180.000 para universitarios verificados.", enlace: "whatsapp", enlaceTexto: "Preguntar por WhatsApp" },
     { pregunta: "¿Cómo me inscribo?", detonantes: ["inscri", "matricul", "entrar", "unirme", "apuntar", "registr", "como me inscribo"],
@@ -187,9 +165,9 @@ window.DISCE = {
     { pregunta: "¿Qué computador necesito?", detonantes: ["computador", "compu", "portatil", "pc", "requisito", "ram", "mac", "windows", "linux", "tablet", "celular"],
       respuesta: "Un computador de escritorio o portátil (no tablet ni Chromebook) con Windows 10/11, macOS 13 o Ubuntu 22.04/24.04, mínimo 8 GB de RAM y mouse. Para el 3D recomendamos 16 GB." },
     { pregunta: "¿Las clases son virtuales?", detonantes: ["virtual", "presencial", "online", "en linea", "internet", "ciudad", "cucuta", "donde son"],
-      respuesta: "Sí, el curso Videojuegos 2D con Unity es virtual." },
+      respuesta: "Sí, los cursos 2D y 3D son virtuales." },
     { pregunta: "¿Cuánto dura?", detonantes: ["dura", "duracion", "tiempo", "sesion", "semana", "mes", "horario", "hora"],
-      respuesta: "Curso 2D: 8 semanas, 16 sesiones de 2 horas, sábados de 9:00 a. m. a 1:00 p. m. Curso 3D: 10 semanas, 20 sesiones, sábados de 2:00 a 6:00 p. m. (hora de Colombia).", enlace: "#ruta", enlaceTexto: "Ver cursos" },
+      respuesta: "Curso 2D: 8 semanas, 16 sesiones de 2 horas, sábados de 9:00 a. m. a 1:00 p. m. Curso 3D: 10 semanas, 20 sesiones, sábados de 2:00 a 6:00 p. m. (hora de Colombia).", enlace: "index.html#ruta", enlaceTexto: "Ver cursos" },
     { pregunta: "¿Hay clase gratis?", detonantes: ["gratis", "prueba", "clase gratis", "sin costo", "muestra", "universitario"],
       respuesta: "Si eres estudiante universitario y lo demuestras con carné o certificado de estudios vigente, tu primera clase es gratis. Escríbenos para agendarla.", enlace: "whatsapp", enlaceTexto: "Agendar por WhatsApp" },
     { pregunta: "¿Entregan certificado?", detonantes: ["certificado del curso", "certificado", "diploma", "constancia"],
@@ -236,7 +214,7 @@ window.DISCE = {
   /* ---------- Preguntas frecuentes ---------- */
   faq: [
     { p: "¿Necesito saber programar?", r: "No. El curso empieza desde cero y cada nivel suma una habilidad nueva a tu propio juego." },
-    { p: "¿El curso es presencial o virtual?", r: "El curso Videojuegos 2D con Unity es virtual." },
+    { p: "¿El curso es presencial o virtual?", r: "Los dos cursos, 2D y 3D, son virtuales." },
     { p: "¿Cuánto cuesta?", r: "El curso Videojuegos 2D con Unity completo (7 niveles) cuesta $150.000 COP y puedes pagarlo en 3 cuotas de $50.000. Si eres estudiante universitario y lo demuestras con tu carné o certificado de estudios vigente, pagas $120.000. El curso Videojuegos en 3D con Unity costará $220.000 COP (o 4 cuotas de $55.000) y $180.000 para universitarios verificados." },
     { p: "¿Hay cupos disponibles?", r: "En este momento no hay cupos. Únete a la lista de espera en WhatsApp y te avisamos cuando se abra el próximo grupo." },
     { p: "¿Qué computador necesito?", r: "Un computador de escritorio o portátil (no tablet ni Chromebook) con Windows 10/11, macOS 13 o Ubuntu 22.04/24.04, al menos 8 GB de RAM y mouse. Para el curso 3D recomendamos 16 GB de RAM porque usamos Unity y Blender. Trabajamos con Unity 6.3 LTS y Blender 5.2 LTS, ambos gratis." },

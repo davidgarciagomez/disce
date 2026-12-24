@@ -59,11 +59,16 @@
   const historial = [];
   let ocupado = false;
   const sesion = () => window.disceAuth && window.disceAuth.client && window.disceAuth.user;
+  // visitantes: 2 mensajes gratis (el servidor también lleva la cuenta)
+  const GRATIS = 2;
+  const usados = () => { try { return +localStorage.getItem("disco-gratis") || 0; } catch (e) { return 0; } };
+  const gastar = () => { try { localStorage.setItem("disco-gratis", usados() + 1); } catch (e) { /* sin almacenamiento */ } };
+  const puedeIA = () => !!(window.disceAuth && window.disceAuth.client) && (!!sesion() || usados() < GRATIS);
 
   function pedirCuenta(extra) {
     const a = el("a", "tenlace", "Ingresar o crear cuenta");
     a.href = "cuenta.html";
-    mensaje("disco", ...(extra ? [extra] : []), "Para preguntarle a la IA necesitas iniciar sesión.", a);
+    mensaje("disco", ...(extra ? [extra] : []), usados() >= GRATIS ? "Ya usaste tus 2 mensajes gratis. Crea una cuenta y tienes 5 cada día." : "Para preguntarle a la IA necesitas iniciar sesión.", a);
   }
   async function preguntarIA(pregunta, imagen, respaldo) {
     if (ocupado) return mensaje("disco", "Dame un segundo, todavía estoy pensando en lo anterior.");
@@ -80,14 +85,21 @@
     } catch (e) { fallo = "No hay conexión con la IA. Revisa tu internet."; }
     espera.remove();
     ocupado = false;
-    if (respuesta) { historial.push({ role: "assistant", content: respuesta }); return mensaje("disco", respuesta); }
+    if (respuesta) {
+      historial.push({ role: "assistant", content: respuesta });
+      if (sesion()) return mensaje("disco", respuesta);
+      gastar();
+      const quedan = GRATIS - usados();
+      const m = mensaje("disco", respuesta, el("p", "tmenor", quedan > 0 ? "Te queda " + quedan + " mensaje gratis." : "Ese fue tu último mensaje gratis. Con una cuenta tienes 5 cada día."));
+      return m;
+    }
     historial.pop();
     mensaje("disco", fallo || "No pude responder eso.", ...(respaldo ? [respaldo] : [])).dataset.fallo = "1";
   }
   function botonIA(t, fn) {
     const b = el("button", "tchip", t);
     b.type = "button";
-    b.addEventListener("click", () => { if (!sesion()) return pedirCuenta(); b.disabled = true; Promise.resolve(fn()).then((m) => { if (!m || m.dataset.fallo) b.disabled = false; }); });
+    b.addEventListener("click", () => { if (!puedeIA()) return pedirCuenta(); b.disabled = true; Promise.resolve(fn()).then((m) => { if (!m || m.dataset.fallo) b.disabled = false; }); });
     const c = el("div", "tchips");
     c.append(b);
     return c;
@@ -338,7 +350,9 @@
     }
     const r = RESPUESTAS.find(([re]) => re.test(t.toLowerCase()));
     if (sesion()) return preguntarIA(t, undefined, r && r[1]);
+    // sin cuenta, las respuestas rápidas no gastan mensajes gratis
     if (r) mensaje("disco", r[1]);
+    else if (puedeIA()) preguntarIA(t);
     else pedirCuenta("Esa no la tengo entre mis respuestas rápidas.");
   }
 
