@@ -129,6 +129,16 @@ window.DISCE = {
     { titulo: "Bienvenida al mundo 3D",           descripcion: "Tus primeros pasos en 3D: objetos, cámara y luz en una escena sencilla.",    url: "" }
   ],
 
+  /* ---------- Juegos que estamos creando en Disco Studio ---------- */
+  juegos: [
+    { titulo: "Correo Nocturno", genero: "Puzle de ordenar", estado: "En desarrollo",
+      descripcion: "Ayuda al búho cartero a juntar en cada estante los paquetes iguales.",
+      imagenes: ["assets/img/juego-correo-1.webp", "assets/img/juego-correo-2.webp"] },
+    { titulo: "Desenredo", genero: "Puzle de hilos", estado: "En desarrollo",
+      descripcion: "Arrastra los ovillos hasta que ningún hilo se cruce.",
+      imagenes: ["assets/img/juego-desenredo-1.webp", "assets/img/juego-desenredo-2.webp"] }
+  ],
+
   /* ---------- Proyectos de alumnos ---------- */
   // Sin proyectos publicados, la sección no se muestra. Para agregar uno, copia este molde dentro de los corchetes:
   // { titulo: "", alumno: "", genero: "", temas: [], descripcion: "", aprendizaje: "",

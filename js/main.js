@@ -238,6 +238,19 @@
     const generos = ["Todos", ...new Set(proyectos.map((p) => p.genero).filter(Boolean))];
     $("#filters").innerHTML = generos.map((g) => `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g === filtro}">${esc(g)}</button>`).join("");
   }
+  function renderJuegos() {
+    const juegos = D.juegos || [], seccion = $("#juegos");
+    if (!seccion) return;
+    seccion.hidden = !juegos.length;
+    $("#juegosLista").innerHTML = juegos.map((j) => `
+      <article class="juego">
+        <div class="juego__capturas">${(j.imagenes || []).map((src, i) => `<img src="${esc(urlSegura(src))}" alt="${esc((i ? "Partida de " : "Menú de ") + j.titulo)}" width="540" height="768" loading="lazy">`).join("")}</div>
+        <span class="badge">${esc(j.estado)}</span>
+        <h3>${esc(j.titulo)}</h3>
+        <span class="project__meta">${esc(j.genero)}</span>
+        <p>${esc(j.descripcion)}</p>
+      </article>`).join("");
+  }
   function renderProjects() {
     const lista = proyectos.map((p, i) => ({ ...p, _i: i })).filter((p) => filtro === "Todos" || p.genero === filtro);
     $("#projectsEmpty").hidden = lista.length > 0;
@@ -397,6 +410,7 @@
   renderFree();
   if ($("#redesLista")) renderRedes();
   renderFilters();
+  renderJuegos();
   renderProjects();
   if ($("#timeline")) renderTimeline();
   loadTestimonials();

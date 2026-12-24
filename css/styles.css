@@ -1231,3 +1231,10 @@ html[data-theme="dark"] .ttitulo { color: #FFC499; }
 @media (pointer: coarse), (max-width: 480px) {
   .settings__btn, .asist-chip, .pass__ver { min-height: 44px; }
 }
+
+/* ---------- Juegos de Disco Studio ---------- */
+.juegos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 44px 40px; margin-top: 26px; }
+.juego__capturas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.juego__capturas img { width: 100%; height: auto; border-radius: 16px; box-shadow: var(--glow); }
+.juego h3 { margin: 10px 0 2px; }
+.juego p { margin: 8px 0 0; }
