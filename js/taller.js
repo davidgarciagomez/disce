@@ -22,14 +22,16 @@
     const m = el("div", "tmsg tmsg--" + quien);
     if (quien === "disco") {
       const a = el("img", "tmsg__avatar");
-      a.src = "assets/img/rino-asistente.svg?v=3"; a.alt = ""; a.width = 40; a.height = 40;
+      a.src = "assets/img/disco-cara.webp"; a.alt = ""; a.width = 40; a.height = 40;
       m.append(a);
     }
     const b = el("div", "tmsg__burbuja");
     partes.forEach((p) => b.append(typeof p === "string" ? el("p", "", p) : p));
     m.append(b);
     lista.append(m);
-    lista.scrollTop = lista.scrollHeight;
+    // las respuestas largas de Disco se muestran desde el principio
+    if (quien === "disco") lista.scrollTop += m.getBoundingClientRect().top - lista.getBoundingClientRect().top - 8;
+    else lista.scrollTop = lista.scrollHeight;
     return m;
   }
   function opciones(items) {
@@ -80,12 +82,12 @@
     ocupado = false;
     if (respuesta) { historial.push({ role: "assistant", content: respuesta }); return mensaje("disco", respuesta); }
     historial.pop();
-    mensaje("disco", fallo || "No pude responder eso.", ...(respaldo ? [respaldo] : []));
+    mensaje("disco", fallo || "No pude responder eso.", ...(respaldo ? [respaldo] : [])).dataset.fallo = "1";
   }
   function botonIA(t, fn) {
     const b = el("button", "tchip", t);
     b.type = "button";
-    b.addEventListener("click", () => { if (!sesion()) return pedirCuenta(); b.disabled = true; fn(); });
+    b.addEventListener("click", () => { if (!sesion()) return pedirCuenta(); b.disabled = true; Promise.resolve(fn()).then((m) => { if (!m || m.dataset.fallo) b.disabled = false; }); });
     const c = el("div", "tchips");
     c.append(b);
     return c;
@@ -103,7 +105,7 @@
   }
 
   /* ---------- Sprites (2D) ---------- */
-  async function revisarImagen(archivo) {
+  async function revisarImagen(archivo, pregunta) {
     if (archivo.size > 10 * MB) return mensaje("disco", "Esa imagen pesa más de 10 MB. Prueba con una versión más liviana.");
     let bmp;
     try { bmp = await createImageBitmap(archivo); } catch (e) { return mensaje("disco", "No pude abrir esa imagen. ¿Puedes exportarla como PNG?"); }
@@ -124,19 +126,59 @@
     }
     const potencia = (n) => (n & (n - 1)) === 0;
     const margen = x1 < 0 ? 0 : 1 - ((x1 - x0 + 1) * (y1 - y0 + 1)) / (w * h);
-    const tips = [];
-    if (!transparentes) tips.push("No tiene transparencia: si es un personaje u objeto, quita el fondo y guárdalo como PNG.");
-    if (colores.size <= 64) tips.push("Parece pixel art. En Unity usa Filter Mode: Point (no filter) y Compression: None para que no se vea borroso.");
-    else tips.push("Tiene muchos colores (dibujo suave o foto). En Unity deja Filter Mode: Bilinear.");
-    if (margen > 0.4) tips.push("Alrededor del " + Math.round(margen * 100) + " % es espacio vacío. Si no es una hoja de animación, recórtalo.");
-    if (!potencia(w) || !potencia(h)) tips.push("Sus medidas no son potencia de 2 (32, 64, 128…). Si la vas a usar como textura o en un atlas, conviene ajustarlas.");
+    const r = window.analizarSprite(c);
+    const extras = [];
+    if (margen > 0.4) extras.push("Alrededor del " + Math.round(margen * 100) + " % es espacio vacío. Si no es una hoja de animación, recórtalo.");
+    if (!potencia(w) || !potencia(h)) extras.push("Sus medidas no son potencia de 2 (32, 64, 128…). Para un atlas conviene ajustarlas.");
 
-    mensaje("disco", "Revisé " + archivo.name + ". Esto es lo que veo:", vistaSprite(c),
+    const lista2 = el("ol", "tpasos");
+    r.mejoras.forEach(([t, det]) => { const li = el("li"); li.append(el("strong", "", t), el("span", "", det)); lista2.append(li); });
+    const partes = [el("p", "ttitulo", "Lo que ya funciona"), r.bien.join(" "),
+      el("p", "ttitulo ttitulo--mejora", "Para que resalte"), lista2, el("p", "tunity", r.unity)];
+    if (r.puedeMejorar) {
+      const c2 = el("div", "tchips"), ver = el("button", "tchip", "Ver cómo quedaría");
+      ver.type = "button";
+      ver.addEventListener("click", () => {
+        ver.disabled = true;
+        mensaje("disco", "Así cambiaría con más contraste, luz, sombra y contorno. Es una guía: el retoque fino lo haces tú.", comparar(c));
+      });
+      c2.append(ver);
+      partes.push(c2);
+    }
+    const det = el("details", "tdetalles");
+    det.append(el("summary", "", "Ver detalles y animación"), vistaSprite(c),
       ficha([["Tamaño", w + " × " + h + " px"], ["Peso", num(Math.max(1, Math.round(archivo.size / 1024))) + " KB"],
         ["Colores", colores.size > 4096 ? "más de 4.096" : num(colores.size)], ["Transparencia", transparentes ? "Sí" : "No"]]),
-      consejos(tips), "¿Es una hoja de animación? Escribe cuántas columnas y filas tiene y la pongo a moverse.",
-      botonIA("Que Disco lo mire con IA", () => preguntarIA("Mira mi sprite (" + w + " × " + h + " px) y dime qué mejorar.", reducir(c))),
+      ...(extras.length ? [consejos(extras)] : []),
+      el("p", "", "¿Es una hoja de animación? Escribe cuántas columnas y filas tiene y la pongo a moverse."));
+    partes.push(det,
+      botonIA("Que Disco lo mire con IA", () => preguntarIA((pregunta || "Mira mi sprite y dime qué mejorar.") + " (mide " + w + " × " + h + " px)", reducir(c))),
       el("p", "tmenor", "Al pulsarlo se envía una copia de la imagen a Groq, el proveedor de IA."));
+    mensaje("disco", ...partes);
+  }
+
+  // antes y después sobre un escenario de juego
+  function comparar(origen) {
+    const despues = window.mejorarSprite(origen);
+    const caja3 = el("div", "tcomparar");
+    [["Antes", origen, false], ["Después", despues, true]].forEach(([t, img, rebota]) => {
+      const f = el("figure"), v = el("canvas", "tcomparar__vista");
+      v.width = 280; v.height = 240;
+      v.setAttribute("role", "img"); v.setAttribute("aria-label", t);
+      const x = v.getContext("2d");
+      const k = Math.min(190 / img.height, 220 / img.width), e = k >= 1 ? Math.floor(k) : k;
+      const pintar = (salto) => {
+        x.fillStyle = "#8d6a55"; x.fillRect(0, 0, 280, 240);
+        x.fillStyle = "#4a342a"; x.fillRect(0, 214, 280, 26);
+        x.imageSmoothingEnabled = false;
+        x.drawImage(img, Math.round(140 - img.width * e / 2), Math.round(214 - img.height * e) - salto, img.width * e, img.height * e);
+      };
+      pintar(0);
+      if (rebota && !calma) { let n = 0; const reloj = setInterval(() => { pintar(++n % 2 ? Math.max(2, e) : 0); if (n >= 30) clearInterval(reloj); }, 160); }
+      f.append(v, el("figcaption", "", t));
+      caja3.append(f);
+    });
+    return caja3;
   }
 
   function vistaSprite(origen) {
@@ -240,11 +282,32 @@
       botonIA("Pedir consejo a la IA", () => preguntarIA("Mi modelo 3D (" + tipo + ") tiene: " + filas.map((f) => f.join(": ")).join(", ") + ". ¿Qué me recomiendas?")));
   }
 
+  let pendiente = null;                 // imagen adjunta que espera el botón Enviar
+  const chip = $("#tallerAdjunto"), chipImg = $("#tallerAdjuntoImg");
+  function adjuntar(archivo) {
+    pendiente = archivo;
+    if (chipImg.src) URL.revokeObjectURL(chipImg.src);
+    if (archivo) chipImg.src = URL.createObjectURL(archivo);
+    chip.hidden = !archivo;
+    texto.placeholder = archivo ? "Añade tu duda" : "Escribe tu duda";
+    if (archivo) texto.focus();
+  }
+  async function enviarAdjunto(pregunta) {
+    const archivo = pendiente;
+    const foto = el("img", "tmsg__foto");
+    foto.src = URL.createObjectURL(archivo); foto.alt = archivo.name;
+    adjuntar(null);
+    mensaje("yo", foto, ...(pregunta ? [pregunta] : []));
+    const espera = mensaje("disco", "Analizando tu sprite…");
+    await new Promise((ok) => setTimeout(ok, calma ? 0 : 900));
+    espera.remove();
+    await revisarImagen(archivo, pregunta);
+  }
   async function recibir(archivos) {
     for (const a of Array.from(archivos).slice(0, 5)) {
+      if (IMAGEN.test(a.name)) { adjuntar(a); continue; }
       mensaje("yo", "📎 " + a.name);
-      if (IMAGEN.test(a.name)) await revisarImagen(a);
-      else if (MODELO.test(a.name)) await revisarModelo(a);
+      if (MODELO.test(a.name)) await revisarModelo(a);
       else mensaje("disco", "Ese formato no lo reviso todavía. Acepto PNG, JPG, WEBP, GIF, GLB, GLTF, OBJ, STL, FBX y BLEND.");
     }
   }
@@ -282,17 +345,19 @@
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const t = texto.value.trim();
+    if (pendiente) { texto.value = ""; enviarAdjunto(t); return; }
     if (!t) return;
     mensaje("yo", t);
     texto.value = "";
     responder(t);
   });
   $("#tallerAdjuntar").addEventListener("click", elegirArchivo);
+  $("#tallerQuitar").addEventListener("click", () => adjuntar(null));
   entrada.addEventListener("change", () => { recibir(entrada.files).then(() => { entrada.value = ""; }); });
   ["dragenter", "dragover"].forEach((ev) => caja.addEventListener(ev, (e) => { e.preventDefault(); caja.classList.add("taller--soltar"); }));
   ["dragleave", "drop"].forEach((ev) => caja.addEventListener(ev, (e) => { e.preventDefault(); caja.classList.remove("taller--soltar"); }));
   caja.addEventListener("drop", (e) => { if (e.dataTransfer) recibir(e.dataTransfer.files); });
 
-  mensaje("disco", "¡Hola! Soy Disco 🦏 ¿En qué te podemos ayudar?",
+  mensaje("disco", "¡Hola! ¿En qué te ayudo?",
     opciones([["Revisar un sprite", elegirArchivo], ["Revisar un modelo 3D", elegirArchivo], ["Tengo una idea", idea]]));
 })();

@@ -20,11 +20,6 @@
   const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } };
 
-  /* ---------- Ícono de la pestaña ---------- */
-  document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((l) => {
-    l.href = l.href.replace(/rino-icono-(\d+)\.png/, "navidad-icono-$1.png");
-  });
-
   /* ---------- Tarjeta de Disco en el inicio ---------- */
   const portada = document.querySelector(".hero .hero__inner");
   if (portada) {

@@ -1191,9 +1191,35 @@ html[data-theme="dark"] .taller { --tfondo: #201C1A; --tburbuja: #2E2825; --ttex
 .taller__form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--tlinea); }
 .taller__adjuntar { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--tlinea); background: transparent; color: inherit; font: 500 26px/1 var(--font); cursor: pointer; }
 .taller__texto { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid var(--tlinea); border-radius: 999px; background: transparent; color: inherit; font: 500 16px var(--font); }
-.taller__enviar { flex: none; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #FF6B0A; color: #161412; font: 700 15px var(--font); cursor: pointer; }
+.taller__enviar { flex: none; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #FF6B0A; color: #161412; font: 700 15px var(--font); cursor: pointer; }
 .taller__nota { margin: 12px 4px 0; font-size: 14px; color: var(--gris); }
-@media (max-width: 480px) { .taller__mensajes { padding: 12px; } .tmsg__avatar { width: 30px; height: 30px; } .taller__enviar { padding: 0 14px; } }
+@media (max-width: 480px) { .taller__mensajes { padding: 12px; } .tmsg__avatar { width: 30px; height: 30px; } }
 .tenlace { display: inline-block; padding: 6px 0; font-weight: 700; color: var(--acento-texto); }
 .tmenor { font-size: 13px; opacity: .75; }
 .tchip:disabled { opacity: .5; cursor: default; }
+
+/* Taller: encabezado, adjunto y respuesta de Disco */
+.taller__cabeza { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--tlinea); }
+.taller__cabeza img { border-radius: 50%; }
+.taller__cabeza p { margin: 0; display: grid; line-height: 1.3; }
+.taller__cabeza span { font-size: 14px; opacity: .75; }
+.taller__adjunto { display: flex; align-items: center; gap: 10px; padding: 10px 14px 0; font-size: 14px; }
+.taller__adjunto[hidden] { display: none; }
+.taller__adjunto img { width: 52px; height: 52px; object-fit: contain; border-radius: 10px; background: #8d6a55; image-rendering: pixelated; }
+.taller__adjunto button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; font: 500 24px/1 var(--font); cursor: pointer; }
+.tmsg__foto { width: 150px; height: 150px; object-fit: contain; border-radius: 14px; background: #8d6a55; image-rendering: pixelated; display: block; }
+.ttitulo { margin: 0; font-weight: 700; color: #B34700; }
+html[data-theme="dark"] .ttitulo { color: #FFC499; }
+.tpasos { margin: 6px 0; padding-left: 22px; display: grid; gap: 8px; }
+.tpasos li::marker { color: #FF6B0A; font-weight: 700; }
+.tpasos strong, .tpasos span { display: block; }
+.tpasos span { font-size: .92em; opacity: .8; }
+.tunity { font-size: .92em; font-weight: 500; }
+.tdetalles summary { cursor: pointer; padding: 10px 0; font-weight: 500; }
+.tcomparar { display: flex; flex-wrap: wrap; gap: 10px; }
+.tcomparar figure { margin: 0; flex: 1 1 130px; max-width: 280px; }
+.tcomparar__vista { width: 100%; height: auto; border-radius: 14px; }
+.tcomparar figcaption { text-align: center; font-weight: 700; font-size: 14px; }
+
+.taller .tenlace { display: inline-block; padding: 10px 0; }
+.tsprite__campo input { min-height: 44px; }

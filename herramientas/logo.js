@@ -85,12 +85,21 @@ window.logoDisco = async function () {
     return c;
   }
 
+  // ícono del navegador y del buscador: el mismo logo del final del video, recortado para que se lea en pequeño
+  function icono(lado) {
+    const entero = cuadro(1080, "#161412", "oscuro", 0);
+    const [c, x] = lienzo(lado, lado);
+    x.beginPath(); x.roundRect(0, 0, lado, lado, lado * 0.22); x.clip();
+    x.drawImage(entero, 125, 46, 880, 880, 0, 0, lado, lado);
+    return c;
+  }
+
   const salida = {};
   const poner = async (ruta, c) => { salida[ruta] = await new Promise((ok) => c.toBlob(ok, ruta.endsWith(".png") ? "image/png" : "image/webp", 0.95)); };
   await poner("assets/img/logo-disco.webp", logo("claro"));
   await poner("assets/img/logo-disco-oscuro.webp", logo("oscuro"));
   await poner("assets/img/logo-disco-header.webp", logo("header"));
-  for (const n of [48, 180, 512]) await poner(`assets/rino-icono-${n}.png`, cuadro(n, "#FF6B0A", "header", n * 0.22));
+  for (const n of [48, 180, 512]) await poner(`assets/rino-icono-${n}.png`, icono(n));
   await poner("redes/perfil-naranja.png", cuadro(1080, "#FF6B0A", "header", 0));
   await poner("redes/perfil-carbon.png", cuadro(1080, "#161412", "oscuro", 0));
   await poner("redes/perfil-con-nombre.png", cuadro(1080, "#161412", "oscuro", 0, true));

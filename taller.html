@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Disco Studio">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Taller de Disco · Disco Studio">
-<meta property="og:description" content="Sube tus sprites o modelos 3D y Disco te ayuda a revisarlos. Los archivos no salen de tu navegador.">
+<meta property="og:description" content="Sube tus sprites o modelos 3D y Disco te ayuda a revisarlos. Se revisan en tu navegador; solo se envían si pides ayuda a la IA.">
 <meta property="og:url" content="https://disce-two.vercel.app/taller.html">
 <meta property="og:image" content="https://disce-two.vercel.app/assets/img/og-info.jpg?v=6">
 <meta property="og:image:type" content="image/jpeg">
@@ -18,9 +18,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Información de Disco Studio">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/rino-icono-48.png?v=2">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/rino-icono-512.png?v=2">
-<link rel="apple-touch-icon" href="assets/rino-icono-180.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/rino-icono-48.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/rino-icono-512.png?v=3">
+<link rel="apple-touch-icon" href="assets/rino-icono-180.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -80,12 +80,14 @@
     <p class="eyebrow">Taller de Disco</p>
     <h1>¿En qué te <span class="hl">ayudamos</span>?</h1>
     <section class="taller" id="taller" aria-label="Chat con Disco">
+      <div class="taller__cabeza"><img src="assets/img/disco-cara.webp" alt="" width="48" height="48"><p><strong>Taller de Disco</strong><span>Asesoría de sprites y modelos</span></p></div>
       <div class="taller__mensajes" id="tallerMensajes" role="log" aria-live="polite"></div>
+      <div class="taller__adjunto" id="tallerAdjunto" hidden><img id="tallerAdjuntoImg" alt="Imagen lista para enviar"><span>Lista para enviar</span><button id="tallerQuitar" type="button" aria-label="Quitar imagen">×</button></div>
       <form class="taller__form" id="tallerForm" autocomplete="off">
         <button class="taller__adjuntar" id="tallerAdjuntar" type="button" aria-label="Subir un archivo">+</button>
         <input id="tallerArchivo" type="file" hidden multiple accept=".png,.jpg,.jpeg,.webp,.gif,.glb,.gltf,.obj,.stl,.fbx,.blend">
-        <input class="taller__texto" id="tallerTexto" type="text" maxlength="300" placeholder="Escribe tu duda o arrastra un archivo aquí" aria-label="Tu mensaje para Disco">
-        <button class="taller__enviar" type="submit">Enviar</button>
+        <input class="taller__texto" id="tallerTexto" type="text" maxlength="300" placeholder="Escribe tu duda" aria-label="Tu mensaje para Disco">
+        <button class="taller__enviar" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
     </section>
     <p class="taller__nota">Tus archivos se revisan en tu navegador. Solo si le pides ayuda a la IA se envía tu mensaje y una copia pequeña del sprite (<a href="privacidad.html#encargados">más información</a>). Sprites: PNG, JPG, WEBP o GIF. Modelos: GLB, GLTF, OBJ o STL.</p>
@@ -107,6 +109,7 @@
 <script src="js/ajustes.js"></script>
 <script src="js/navidad.js"></script>
 <script src="js/privacidad.js"></script>
+<script src="js/analisis-sprite.js"></script>
 <script src="js/taller.js"></script>
 </body>
 </html>

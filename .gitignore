@@ -14,3 +14,7 @@ wetransfer_*
 *.pdf
 DIsce/
 /*.png
+
+# Videos y paquete de marca: se quedan en este computador
+redes/*.mp4
+marca/
