@@ -12,6 +12,7 @@ window.videoAsesoria = async function () {
     const s = document.createElement("script"); s.src = "/js/analisis-sprite.js?" + Date.now(); s.onload = ok; s.onerror = mal; document.head.appendChild(s);
   });
   const imagen = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
+  await window.disco2d.listo;
   const marca = await imagen("/redes/perfil-instagram.png");
   const nivel = {};
   for (const curso of ["2d", "3d"]) for (let n = 1; n <= 7; n++) nivel[curso + n] = await imagen(`/assets/img/nivel-${curso}-${n}.webp`);
@@ -92,7 +93,7 @@ window.videoAsesoria = async function () {
   }
 
   function cabezaDisco(cx, cy, r) {
-    x.save(); x.fillStyle = "#4a2410"; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.clip();
+    x.save(); x.fillStyle = "#FFAE6B"; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.clip();
     x.translate(cx, cy + r * .06); const k = r / 165; x.scale(k, k); x.translate(-200, -160); window.disco2d(x, {}); x.restore();
     x.strokeStyle = CLARO; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
   }

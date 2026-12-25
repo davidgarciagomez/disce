@@ -21,6 +21,7 @@ window.tarjetasDisce = async function () {
   const F = (peso, px) => `${peso} ${px}px 'Space Grotesk'`;
   const logo = await cargar("assets/img/logo-disco-oscuro.webp");
   await import("/herramientas/disco_2d.js?t=" + Date.now());
+  await window.disco2d.listo;
   const disco = () => {
     const c = document.createElement("canvas");
     c.width = 830; c.height = 900;

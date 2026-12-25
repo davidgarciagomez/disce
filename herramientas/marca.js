@@ -62,7 +62,7 @@ window.marcaDisco = async function () {
   piezas["marca/pantalla-inicio-horizontal.png"] = pantalla(1920, 1080);
   piezas["assets/img/disco-cara.webp"] = (() => {
     const [c, x] = lienzo(144, 144);
-    x.fillStyle = "#4a2410"; x.beginPath(); x.arc(72, 72, 72, 0, 7); x.fill(); x.clip();
+    x.fillStyle = "#FFAE6B"; x.beginPath(); x.arc(72, 72, 72, 0, 7); x.fill(); x.clip();
     x.translate(72, 76); x.scale(72 / 165, 72 / 165); x.translate(-200, -160); window.disco2d(x, {});
     return c;
   })();

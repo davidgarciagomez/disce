@@ -10,7 +10,7 @@ Sitio publicado en https://discostudio.vercel.app (repo `davidgarciagomez/disce`
 - Nunca escribas contraseñas, claves de aplicación ni códigos de verificación: eso lo hace él.
 - La marca se llama **Disco Studio** (antes "disce"). El logo es el rinoceronte del diseñador + "Disco Studio"
   (`assets/img/logo-disco*.webp`, se generan con `herramientas/logo.js`). No lo cambies sin que David lo pida.
-- La mascota se llama **Disco** (rinoceronte). Referencias: `assets/img/rino-asistente.svg` y `mascota-rino.webp`.
+- La mascota se llama **Disco** (rinoceronte). El diseño definitivo está en `herramientas/disco_2d.js` (camiseta clara u oscura con el logo); las imágenes de la página salen de `herramientas/disco_web.js`.
 - No le gustan los bloques rosados ni los recuadros con bordes gruesos.
 - Textos amigables y elegantes a la vez, como un sitio serio. No prometer cupos, fechas,
   certificados ni alianzas con universidades.

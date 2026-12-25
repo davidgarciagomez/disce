@@ -22,7 +22,7 @@
     const m = el("div", "tmsg tmsg--" + quien);
     if (quien === "disco") {
       const a = el("img", "tmsg__avatar");
-      a.src = "assets/img/disco-cara.webp"; a.alt = ""; a.width = 40; a.height = 40;
+      a.src = "assets/img/disco-cara.webp?v=2"; a.alt = ""; a.width = 40; a.height = 40;
       m.append(a);
     }
     const b = el("div", "tmsg__burbuja");

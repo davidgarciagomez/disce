@@ -27,7 +27,7 @@
     t.className = "navidad-tarjeta";
     t.setAttribute("aria-label", "Saludo de temporada");
     const img = document.createElement("img");
-    img.src = "assets/img/navidad-disco-tarjeta.webp";
+    img.src = "assets/img/navidad-disco-tarjeta.webp?v=2";
     img.alt = "Disco, el rinoceronte de Disco Studio, con bufanda navideña y velitas";
     img.width = 400;
     img.height = 239;

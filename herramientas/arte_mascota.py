@@ -119,5 +119,5 @@ if NAVIDAD:
     for i in range(5):
         cilindro((0.43 + i * 0.06, -1.02, -0.74), 0.022, 0.16, ROJO)
 
-s.render.filepath = os.path.join(SALIDA, "mascota-rino-navidad.webp" if NAVIDAD else "mascota-rino.webp")
+s.render.filepath = os.path.join(SALIDA, "mascota-3d-navidad.webp" if NAVIDAD else "mascota-3d.webp")
 bpy.ops.render.render(write_still=True)

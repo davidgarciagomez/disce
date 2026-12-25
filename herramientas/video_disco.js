@@ -11,6 +11,7 @@ window.videoDisco = async function () {
   await new Promise((ok, mal) => {
     const s = document.createElement("script"); s.src = "/herramientas/disco_2d.js?" + Date.now(); s.onload = ok; s.onerror = mal; document.head.appendChild(s);
   });
+  await window.disco2d.listo;
   const heroe = await imagen("/assets/img/carrusel-pixel-heroe.svg");
   const marca = await imagen("/redes/perfil-carbon.png");
 

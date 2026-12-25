@@ -19,11 +19,11 @@
     return n;
   };
 
-  // El rino, vectorial, con su diadema de asistente (y gorro en temporada navideña, ver js/navidad.js)
+  // La cara de Disco (la misma todo el año)
   const navidad = document.documentElement.classList.contains("es-navidad");
   const rino = (clase) => {
     const i = el("img", clase);
-    i.src = "assets/img/rino-asistente.svg?v=3";
+    i.src = "assets/img/rino-asistente.webp?v=4";
     i.alt = "";
     i.width = i.height = 240;
     return i;
