@@ -42,6 +42,7 @@ window.DISCE = {
 
   /* ---------- Foto de la portada ----------
      Persona señalando hacia la derecha (hacia el título), SIN fondo (PNG). */
+  // Ojo: la página voltea esta foto. El archivo debe venir en espejo y señalando a la derecha.
   fotoPortada: "assets/img/portada-senalando.webp",
 
   /* ---------- Página del curso 2D (curso-2d.html) ----------
@@ -199,7 +200,6 @@ window.DISCE = {
   glosario: [
     { palabras: ["políticas de Disco Studio"], titulo: "Políticas de Disco Studio", texto: "Cómo cuidamos tus datos y cuáles son las reglas de los cursos, pagos y devoluciones.", enlaces: [["privacidad.html", "Datos personales"], ["terminos.html", "Términos y reembolsos"]] },
     { palabras: ["nivel por nivel"], titulo: "Nivel por nivel", texto: "Cada curso es una ruta: en cada nivel aprendes algo y lo agregas a tu propio juego." },
-    { palabras: ["estudiante a estudiante"], titulo: "De estudiante a estudiante", texto: "Quien enseña también está estudiando, así que explica con palabras cercanas lo que aprendió hace poco." },
     { palabras: ["Unity 2D", "Unity"], titulo: "Unity", texto: "El motor de videojuegos del curso: ahí armas escenas, físicas, animaciones y exportas tu juego." },
     { palabras: ["Blender"], titulo: "Blender", texto: "Un programa libre y gratuito para modelar y animar objetos y personajes en 3D." },
     { palabras: ["pixel art"], titulo: "Pixel art", texto: "Dibujo hecho píxel a píxel, el estilo de muchos juegos clásicos e independientes." },

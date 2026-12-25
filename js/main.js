@@ -140,7 +140,7 @@
       [stats.proyectos, stats.proyectos === 1 ? "proyecto publicado" : "proyectos publicados"],
       [stats.clases, stats.clases === 1 ? "clase en la bitácora" : "clases en la bitácora"],
       [stats.testimonios, stats.testimonios === 1 ? "testimonio de estudiantes" : "testimonios de estudiantes"]
-    ].filter(([n]) => n > 0);
+    ].filter(([n]) => n >= 3);   // con uno o dos, el contador resta en vez de sumar
     $("#counters").hidden = items.length === 0;
     $("#counters").innerHTML = items.map(([n, t]) => `<li><strong>${n}</strong><span>${t}</span></li>`).join("");
   }
@@ -362,7 +362,7 @@
     if (img) { if (img.getAttribute("src") !== src && urlSegura(src)) img.src = urlSegura(src); }
     else if (urlSegura(src)) $(sel).innerHTML = `<img src="${esc(urlSegura(src))}" alt="${esc(alt)}">`;
   };
-  ponerFoto("#heroPerson", D.fotoPortada, "Estudiante señalando el título de la página");
+  ponerFoto("#heroPerson", D.fotoPortada, "David A. García G. señalando el título de la página");
 
   $("#faqList").innerHTML = (D.faq || []).map((q) => `<details><summary>${esc(q.p)}</summary><p>${esc(q.r)}</p></details>`).join("");
 
