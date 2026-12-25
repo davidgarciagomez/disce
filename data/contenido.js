@@ -50,7 +50,7 @@ window.DISCE = {
      "https://www.youtube.com/watch?v=XXXX" o "https://youtu.be/XXXX").
      Si lo dejas vacío, se muestra el aviso "muy pronto". */
 
-  /* ---------- Carrusel de la portada ----------
+  /* ---------- Carrusel de Herramientas ----------
      "escena": ilustración con piezas que se pueden agarrar: "nivel", "modelos",
                "pixel" o "control" (se crean con los scripts de herramientas/).
      "alt": descripción de la ilustración.
