@@ -413,7 +413,7 @@
   renderJuegos();
   renderProjects();
   if ($("#timeline")) renderTimeline();
-  loadTestimonials();
+  if (!$("#testimonios").hidden) loadTestimonials();   // valoraciones ocultas: quitar "hidden" en index.html y curso-2d.html
 
   /* ---------- Animación suave al hacer scroll ---------- */
   if ("IntersectionObserver" in window && !reducedMotion) {
