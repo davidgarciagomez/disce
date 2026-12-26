@@ -83,6 +83,8 @@
     });
     mensaje("disco", "La IA es solo para mayores de 18 años. Usa la IA de Google, que puede guardar y revisar lo que envías: no incluyas datos personales ni fotos de personas.", b);
   }
+  // el motor elegido viaja junto a la última pregunta
+  const conMotor = (m) => motor ? m.map((x, i) => i === m.length - 1 ? { role: x.role, content: "(Motor: " + motor + ") " + x.content } : x) : m;
   async function preguntarIA(pregunta, imagen, respaldo) {
     if (!confirmado) return pedirEdad(() => preguntarIA(pregunta, imagen, respaldo));
     if (ocupado) return mensaje("disco", "Dame un segundo, todavía estoy pensando en lo anterior.");
@@ -91,7 +93,7 @@
     historial.push({ role: "user", content: pregunta });
     let respuesta = "", fallo = "";
     try {
-      const { data, error } = await window.disceAuth.client.functions.invoke("taller", { body: { messages: historial.slice(-10), imagen, mayor: true } });
+      const { data, error } = await window.disceAuth.client.functions.invoke("taller", { body: { messages: conMotor(historial.slice(-10)), imagen, mayor: true } });
       if (error) {
         const j = error.context && error.context.json ? await error.context.json().catch(() => null) : null;
         fallo = (j && j.error) || "La IA no está disponible ahora. Inténtalo en un momento.";
@@ -101,10 +103,11 @@
     ocupado = false;
     if (respuesta) {
       historial.push({ role: "assistant", content: respuesta });
-      if (sesion()) return mensaje("disco", respuesta);
+      if (sesion()) { const r = mensaje("disco", respuesta); preguntarMotor(); return r; }
       gastar();
       const quedan = GRATIS - usados();
       const m = mensaje("disco", respuesta, el("p", "tmenor", quedan > 0 ? "Te queda " + quedan + " mensaje gratis." : "Ese fue tu último mensaje gratis. Con una cuenta tienes 5 cada día."));
+      preguntarMotor();
       return m;
     }
     historial.pop();
@@ -160,7 +163,7 @@
     const lista2 = el("ol", "tpasos");
     r.mejoras.forEach(([t, det]) => { const li = el("li"); li.append(el("strong", "", t), el("span", "", det)); lista2.append(li); });
     const partes = [el("p", "ttitulo", "Lo que ya funciona"), r.bien.join(" "),
-      el("p", "ttitulo ttitulo--mejora", "Para que resalte"), lista2, el("p", "tunity", r.unity)];
+      el("p", "ttitulo ttitulo--mejora", "Para que resalte"), lista2, el("p", "tunity", (SPRITE_EN[motor]) || r.unity)];
     if (r.puedeMejorar) {
       const c2 = el("div", "tchips"), ver = el("button", "tchip", "Ver cómo quedaría");
       ver.type = "button";
@@ -181,6 +184,7 @@
       botonIA("Que Disco lo mire con IA", () => preguntarIA((pregunta || "Mira mi sprite y dime qué mejorar.") + " (mide " + w + " × " + h + " px)", reducir(c))),
       el("p", "tmenor", "Al pulsarlo se envía una copia de la imagen a Google, el proveedor de IA."));
     mensaje("disco", ...partes);
+    preguntarMotor();
   }
 
   // antes y después sobre un escenario de juego
@@ -351,6 +355,33 @@
     [/curso|clase|precio|aprend/, "Puedes ver los cursos en la sección Cursos de la página principal."]
   ];
   const elegirArchivo = () => { entrada.click(); };
+
+  /* ---------- Motor de juegos: se pregunta una vez, después de la primera respuesta ---------- */
+  let motor = "", preguntado = false;
+  const SPRITE_EN = {
+    "Unreal Engine": "En Unreal: Filter Nearest, sin mipmaps y compresión UserInterface2D",
+    "Godot": "En Godot: filtro Nearest, compresión Lossless y sin mipmaps"
+  };
+  const PREPARADAS_EN = {
+    "Unreal Engine": {
+      0: "Para pixel art en Unreal: en la textura usa Filter Nearest, Mip Gen Settings en NoMipmaps y compresión UserInterface2D. Con Paper2D, clic derecho → Sprite Actions.",
+      6: "De Blender a Unreal usa FBX y aplica transformaciones antes de exportar; revisa la escala al importar. Para revisarlo aquí, exporta en GLB u OBJ."
+    },
+    "Godot": {
+      0: "Para pixel art en Godot: pon el filtro de textura en Nearest en la configuración del proyecto e importa sin mipmaps.",
+      6: "De Blender a Godot usa GLB (glTF 2.0): conserva materiales y animaciones."
+    }
+  };
+  const preparada = (i) => (PREPARADAS_EN[motor] && PREPARADAS_EN[motor][i]) || RESPUESTAS[i][1];
+  function preguntarMotor() {
+    if (motor || preguntado) return;
+    preguntado = true;
+    mensaje("disco", "Por cierto, ¿para qué motor es tu proyecto? Así te respondo mejor.",
+      opciones(["Unity", "Unreal Engine", "Godot", "Otro o aún no sé"].map((t) => [t, () => {
+        motor = t.startsWith("Otro") ? "sin definir" : t;
+        mensaje("disco", t.startsWith("Otro") ? "Sin problema, te respondo de forma general." : "Listo, te respondo pensando en " + t + ".");
+      }])));
+  }
   function idea() { mensaje("disco", RESPUESTAS[7][1]); }
   function responder(t) {
     const hoja = t.match(/(\d{1,2})\s*(columnas|x|×|por)\s*(\d{1,2})/i);
@@ -362,10 +393,11 @@
       ultima.scrollIntoView({ block: "nearest" });
       return mensaje("disco", "Listo, puse la animación en la vista previa de arriba.");
     }
-    const r = RESPUESTAS.find(([re]) => re.test(t.toLowerCase()));
-    if (sesion()) return preguntarIA(t, undefined, r && r[1]);
+    const i = RESPUESTAS.findIndex(([re]) => re.test(t.toLowerCase()));
+    const r = i < 0 ? null : preparada(i);
+    if (sesion()) return preguntarIA(t, undefined, r);
     // sin cuenta, las respuestas rápidas no gastan mensajes gratis
-    if (r) mensaje("disco", r[1]);
+    if (r) { mensaje("disco", r); preguntarMotor(); }
     else if (puedeIA()) preguntarIA(t);
     else pedirCuenta("Esa no la tengo entre mis respuestas rápidas.");
   }
