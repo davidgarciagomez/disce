@@ -163,7 +163,7 @@
     const lista2 = el("ol", "tpasos");
     r.mejoras.forEach(([t, det]) => { const li = el("li"); li.append(el("strong", "", t), el("span", "", det)); lista2.append(li); });
     const partes = [el("p", "ttitulo", "Lo que ya funciona"), r.bien.join(" "),
-      el("p", "ttitulo ttitulo--mejora", "Para que resalte"), lista2, el("p", "tunity", (SPRITE_EN[motor]) || r.unity)];
+      el("p", "ttitulo ttitulo--mejora", "Para que resalte"), lista2, el("p", "tunity", ajusteSprite(r.unity))];
     if (r.puedeMejorar) {
       const c2 = el("div", "tchips"), ver = el("button", "tchip", "Ver cómo quedaría");
       ver.type = "button";
@@ -358,10 +358,11 @@
 
   /* ---------- Motor de juegos: se pregunta una vez, después de la primera respuesta ---------- */
   let motor = "", preguntado = false;
-  const SPRITE_EN = {
-    "Unreal Engine": "En Unreal: Filter Nearest, sin mipmaps y compresión UserInterface2D",
-    "Godot": "En Godot: filtro Nearest, compresión Lossless y sin mipmaps"
+  const SPRITE_EN = {   // [pixel art, arte suave]
+    "Unreal Engine": ["En Unreal: Filter Nearest, sin mipmaps y compresión UserInterface2D", "En Unreal: Filter Default o Bilinear y compresión UserInterface2D"],
+    "Godot": ["En Godot: filtro Nearest, compresión Lossless y sin mipmaps", "En Godot: filtro Linear y compresión Lossless"]
   };
+  const ajusteSprite = (unity) => SPRITE_EN[motor] ? SPRITE_EN[motor][unity.includes("Point") ? 0 : 1] : unity;
   const PREPARADAS_EN = {
     "Unreal Engine": {
       0: "Para pixel art en Unreal: en la textura usa Filter Nearest, Mip Gen Settings en NoMipmaps y compresión UserInterface2D. Con Paper2D, clic derecho → Sprite Actions.",
@@ -376,14 +377,19 @@
   function preguntarMotor() {
     if (motor || preguntado) return;
     preguntado = true;
+    const y = lista.scrollTop;
     mensaje("disco", "Por cierto, ¿para qué motor es tu proyecto? Así te respondo mejor.",
       opciones(["Unity", "Unreal Engine", "Godot", "Otro o aún no sé"].map((t) => [t, () => {
         motor = t.startsWith("Otro") ? "sin definir" : t;
         mensaje("disco", t.startsWith("Otro") ? "Sin problema, te respondo de forma general." : "Listo, te respondo pensando en " + t + ".");
       }])));
+    lista.scrollTop = y;
   }
   function idea() { mensaje("disco", RESPUESTAS[7][1]); }
   function responder(t) {
+    if (/unreal/i.test(t)) motor = "Unreal Engine";
+    else if (/godot/i.test(t)) motor = "Godot";
+    else if (/unity/i.test(t)) motor = "Unity";
     const hoja = t.match(/(\d{1,2})\s*(columnas|x|×|por)\s*(\d{1,2})/i);
     const ultima = Array.from(lista.querySelectorAll(".tsprite")).pop();
     if (hoja && ultima) {
