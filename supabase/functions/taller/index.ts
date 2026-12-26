@@ -1,14 +1,14 @@
 // Disco Studio · IA del Taller (Supabase Edge Function "taller")
 // Visitantes: 2 mensajes gratis. Con cuenta: 5 al día.
 // Secreto necesario (Supabase → Edge Functions → Secrets):
-//   GROQ_API_KEY  → clave de https://console.groq.com
+//   GEMINI_API_KEY  → clave de https://aistudio.google.com/apikey  (la API exige usuarios mayores de 18)
 // Opcional: MODELO_IA para cambiar de modelo sin tocar el código.
 // SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY ya los pone Supabase solos.
 // Antes de usarla, ejecutar una vez supabase/asistente.sql (tabla del límite diario).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// Modelo que entiende texto e imágenes. Vigentes: https://console.groq.com/docs/vision
-const MODELO = Deno.env.get("MODELO_IA") || "qwen/qwen3.8-27b";
+// Modelo que entiende texto e imágenes. Vigentes: https://ai.google.dev/gemini-api/docs/models
+const MODELO = Deno.env.get("MODELO_IA") || "gemini-3.5-flash-lite";
 const LIMITE_DIARIO = 5;           // mensajes por persona con cuenta y día
 const LIMITE_VISITANTE = 2;        // mensajes gratis sin cuenta
 const LIMITE_VISITANTES_DIA = 40;  // tope de todos los visitantes juntos, para cuidar el cupo de la IA
@@ -88,8 +88,9 @@ Deno.serve(async (req) => {
   const usuario = sesion?.user;
 
   // 2) Validar lo que llega
-  let cuerpo: { messages?: unknown; imagen?: unknown };
+  let cuerpo: { messages?: unknown; imagen?: unknown; mayor?: unknown };
   try { cuerpo = await req.json(); } catch { return responder({ error: "Mensaje inválido." }, 400); }
+  if (cuerpo.mayor !== true) return responder({ error: "La IA del Taller es solo para mayores de 18 años." }, 403);
   const crudos = Array.isArray(cuerpo.messages) ? cuerpo.messages.slice(-MAX_MENSAJES) : [];
   const mensajes = crudos
     .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
@@ -116,7 +117,7 @@ Deno.serve(async (req) => {
     if (!dentro) return responder({ error: "Ya no quedan mensajes gratis. Crea una cuenta y tienes 5 cada día." }, 429);
   }
 
-  // 4) Preguntarle a la IA (Groq). La imagen acompaña solo al último mensaje y no se guarda.
+  // 4) Preguntarle a la IA (Gemini). La imagen acompaña solo al último mensaje y no se guarda.
   const envio: unknown[] = [...mensajes];
   if (imagen) {
     envio[envio.length - 1] = { role: "user", content: [
@@ -125,17 +126,16 @@ Deno.serve(async (req) => {
     ] };
   }
   try {
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "authorization": `Bearer ${Deno.env.get("GROQ_API_KEY") || ""}`,
+        "authorization": `Bearer ${Deno.env.get("GEMINI_API_KEY") || ""}`,
       },
       body: JSON.stringify({
         model: MODELO,
-        max_tokens: 900,
-        // Qwen razona por defecto y gasta el cupo gratis; se apaga. Otros modelos no aceptan este parámetro.
-        ...(MODELO.startsWith("qwen/qwen3.8") ? { reasoning_effort: "none" } : {}),
+        max_tokens: 1800,          // incluye lo que el modelo "piensa" antes de responder
+        reasoning_effort: "low",
         temperature: 0.4,
         messages: [{ role: "system", content: INSTRUCCIONES + habilidadesPara(mensajes.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" "), !!imagen) }, ...envio],
       }),
@@ -144,7 +144,7 @@ Deno.serve(async (req) => {
       return responder({ error: "El asistente está muy concurrido ahora mismo. Intenta en unos minutos o escríbenos por WhatsApp." }, 503);
     }
     if (!r.ok) {
-      console.error("groq", r.status, (await r.text()).slice(0, 300));
+      console.error("gemini", r.status, (await r.text()).slice(0, 300));
       return responder({ error: "El asistente no está disponible ahora. Intenta en un momento." }, 502);
     }
     const j = await r.json();

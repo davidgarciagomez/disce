@@ -70,14 +70,28 @@
     a.href = "cuenta.html";
     mensaje("disco", ...(extra ? [extra] : []), usados() >= GRATIS ? "Ya usaste tus 2 mensajes gratis. Crea una cuenta y tienes 5 cada día." : "Para preguntarle a la IA necesitas iniciar sesión.", a);
   }
+  // La API de Google exige mayores de 18: se confirma una vez antes de la primera consulta
+  const esMayor = () => { try { return localStorage.getItem("disco-18") === "1"; } catch (e) { return false; } };
+  let confirmado = esMayor();
+  function pedirEdad(seguir) {
+    const b = el("button", "tchip", "Tengo 18 años o más");
+    b.type = "button";
+    b.addEventListener("click", () => {
+      confirmado = true; b.disabled = true;
+      try { localStorage.setItem("disco-18", "1"); } catch (e) { /* sin almacenamiento */ }
+      seguir();
+    });
+    mensaje("disco", "La IA es solo para mayores de 18 años. Usa la IA de Google, que puede guardar y revisar lo que envías: no incluyas datos personales ni fotos de personas.", b);
+  }
   async function preguntarIA(pregunta, imagen, respaldo) {
+    if (!confirmado) return pedirEdad(() => preguntarIA(pregunta, imagen, respaldo));
     if (ocupado) return mensaje("disco", "Dame un segundo, todavía estoy pensando en lo anterior.");
     ocupado = true;
     const espera = mensaje("disco", "Pensando…");
     historial.push({ role: "user", content: pregunta });
     let respuesta = "", fallo = "";
     try {
-      const { data, error } = await window.disceAuth.client.functions.invoke("taller", { body: { messages: historial.slice(-10), imagen } });
+      const { data, error } = await window.disceAuth.client.functions.invoke("taller", { body: { messages: historial.slice(-10), imagen, mayor: true } });
       if (error) {
         const j = error.context && error.context.json ? await error.context.json().catch(() => null) : null;
         fallo = (j && j.error) || "La IA no está disponible ahora. Inténtalo en un momento.";
@@ -165,7 +179,7 @@
       el("p", "", "¿Es una hoja de animación? Escribe cuántas columnas y filas tiene y la pongo a moverse."));
     partes.push(det,
       botonIA("Que Disco lo mire con IA", () => preguntarIA((pregunta || "Mira mi sprite y dime qué mejorar.") + " (mide " + w + " × " + h + " px)", reducir(c))),
-      el("p", "tmenor", "Al pulsarlo se envía una copia de la imagen a Groq, el proveedor de IA."));
+      el("p", "tmenor", "Al pulsarlo se envía una copia de la imagen a Google, el proveedor de IA."));
     mensaje("disco", ...partes);
   }
 
