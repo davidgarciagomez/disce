@@ -61,8 +61,8 @@
   const sesion = () => window.disceAuth && window.disceAuth.client && window.disceAuth.user;
   // visitantes: 2 mensajes gratis (el servidor también lleva la cuenta)
   const GRATIS = 2;
-  const usados = () => { try { return +localStorage.getItem("disco-gratis") || 0; } catch (e) { return 0; } };
-  const gastar = () => { try { localStorage.setItem("disco-gratis", usados() + 1); } catch (e) { /* sin almacenamiento */ } };
+  const usados = () => { try { return +localStorage.getItem("disco-gratis-2") || 0; } catch (e) { return 0; } };
+  const gastar = () => { try { localStorage.setItem("disco-gratis-2", usados() + 1); } catch (e) { /* sin almacenamiento */ } };
   const puedeIA = () => !!(window.disceAuth && window.disceAuth.client) && (!!sesion() || usados() < GRATIS);
 
   function pedirCuenta(extra) {

@@ -139,8 +139,8 @@ p { margin: 0 0 14px; }
 .carousel__btn { width: 44px; height: 44px; border: 1px solid var(--linea); border-radius: 50%; background: var(--blanco); cursor: pointer; display: grid; place-items: center; color: var(--azul-noche); transition: box-shadow .2s, border-color .2s; }
 .carousel__btn:hover { border-color: var(--azul); box-shadow: var(--glow); }
 .carousel__btn svg { width: 20px; height: 20px; }
-.carousel__dots { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-.dot { width: 44px; height: 44px; border: none; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.carousel__dots { display: flex; justify-content: center; min-width: 0; }
+.dot { width: 44px; height: 44px; flex: 0 1 44px; min-width: 28px; border: none; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .dot span { width: 10px; height: 10px; border-radius: 999px; background: #FFE6D0; transition: width .3s, background .3s; }
 .dot[aria-current="true"] span { width: 30px; background: var(--grad); box-shadow: 0 0 10px rgba(255,177,125,.8); }
 
@@ -1259,3 +1259,4 @@ html[data-theme="dark"] .ttitulo { color: #FFC499; }
   .taller-promo__disco { width: 180px; }
 }
 html:not([data-theme="dark"]) .dot:not([aria-current="true"]) span { background: #B34700; }
+.course-hero__arte[src$=".svg"] { border-radius: 26px; }

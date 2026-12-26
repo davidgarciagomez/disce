@@ -7,9 +7,22 @@
 (function () {
   const D = window.DISCE || {};
   const contacto = D.contacto || {};
-  const clave = document.body.dataset.curso === "3d" ? "3d" : "2d";
+  const NOMBRES = { "2d": "Videojuegos 2D con Unity", "3d": "Videojuegos en 3D con Unity", unreal2d: "Videojuegos 2D con Unreal Engine", unreal3d: "Videojuegos 3D con Unreal Engine" };
+  const clave = NOMBRES[document.body.dataset.curso] ? document.body.dataset.curso : "2d";
   const curso = D["curso" + clave] || {};
-  const nombreCurso = clave === "3d" ? "Videojuegos en 3D con Unity" : "Videojuegos 2D con Unity";
+  const nombreCurso = NOMBRES[clave];
+
+  /* ---------- Datos del curso para Google ---------- */
+  const marcado = document.createElement("script");
+  marcado.type = "application/ld+json";   // son datos, no código
+  marcado.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "Course",
+    name: nombreCurso, inLanguage: "es",
+    description: (document.querySelector('meta[name="description"]') || {}).content || nombreCurso,
+    url: (document.querySelector('link[rel="canonical"]') || {}).href,
+    provider: { "@type": "Organization", name: "Disco Studio", url: "https://discostudio.vercel.app/" }
+  });
+  document.head.append(marcado);
   const bitacora = D.bitacora || [];
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

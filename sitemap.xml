@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://discostudio.vercel.app/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://discostudio.vercel.app/curso-2d.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://discostudio.vercel.app/curso-3d.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://discostudio.vercel.app/taller.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://discostudio.vercel.app/privacidad.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://discostudio.vercel.app/terminos.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/curso-2d.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/curso-3d.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/curso-unreal-2d.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/curso-unreal-3d.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/taller.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/privacidad.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://discostudio.vercel.app/terminos.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

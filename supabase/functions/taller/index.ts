@@ -10,7 +10,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 // Modelo que entiende texto e imágenes. Vigentes: https://ai.google.dev/gemini-api/docs/models
 const MODELO = Deno.env.get("MODELO_IA") || "gemini-3.5-flash-lite";
 const LIMITE_DIARIO = 5;           // mensajes por persona con cuenta y día
-const LIMITE_VISITANTE = 2;        // mensajes gratis sin cuenta
+const LIMITE_VISITANTE = 4;        // mensajes gratis sin cuenta
 const LIMITE_VISITANTES_DIA = 40;  // tope de todos los visitantes juntos, para cuidar el cupo de la IA
 const MAX_CARACTERES = 800;        // por mensaje
 const MAX_IMAGEN = 700_000;        // caracteres de la imagen en base64 (unos 500 KB)

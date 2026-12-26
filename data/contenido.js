@@ -131,6 +131,12 @@ window.DISCE = {
     { titulo: "Bienvenida al mundo 3D",           descripcion: "Tus primeros pasos en 3D: objetos, cámara y luz en una escena sencilla.",    url: "" }
   ],
 
+
+  /* ---------- Cursos de Unreal (en preparación; los arma herramientas/cursos_unreal.py) ---------- */
+  cursounreal2d: { video: "", niveles: [{"titulo": "Primeros pasos en Unreal", "aprendes": ["Moverte por el editor y organizar el proyecto", "Preparar una escena y una cámara para 2D", "Entender actores, componentes y mapas"], "construyes": "Tu proyecto 2D listo para empezar."}, {"titulo": "Sprites y pixel art nítido", "aprendes": ["Importar imágenes y configurar las texturas", "Crear sprites y flipbooks con Paper2D", "Mantener la misma escala de píxel"], "construyes": "Tu personaje en pantalla, sin bordes borrosos."}, {"titulo": "Movimiento con Blueprints", "aprendes": ["Entradas de teclado y control", "Caminar y saltar con Paper Character", "Variables, eventos y condiciones en Blueprints"], "construyes": "Un personaje que puedes controlar."}, {"titulo": "Escenarios y colisiones", "aprendes": ["Armar mapas con tile sets y tile maps", "Configurar colisiones", "Fondos con capas y cámara que sigue al jugador"], "construyes": "El primer nivel de tu juego."}, {"titulo": "Animaciones", "aprendes": ["Flipbooks de reposo, caminata y salto", "Cambiar de animación según lo que pasa", "Efectos sencillos"], "construyes": "Un personaje que se siente vivo."}, {"titulo": "Enemigos, objetos e interfaz", "aprendes": ["Monedas, vidas y puntaje", "Enemigos con un comportamiento sencillo", "Menús y marcador con UMG"], "construyes": "Un juego que se puede ganar y perder."}, {"titulo": "Sonido y publicación", "aprendes": ["Música y efectos", "Pantalla de inicio y de final", "Empaquetar el juego para Windows"], "construyes": "Tu juego terminado para compartir."}] },
+  cursounreal3d: { video: "", niveles: [{"titulo": "El editor y el espacio 3D", "aprendes": ["Moverte por el editor de Unreal", "Mover, rotar y escalar objetos", "Armar un bloqueo del escenario"], "construyes": "La maqueta de tu primer nivel."}, {"titulo": "Modelado en Blender", "aprendes": ["Modelar objetos sencillos", "Escala, origen y UVs", "Exportar en FBX e importar en Unreal"], "construyes": "Tus propios modelos dentro del juego."}, {"titulo": "Materiales y texturas", "aprendes": ["Crear materiales y sus instancias", "Color, rugosidad y relieve", "Reutilizar materiales para cuidar el rendimiento"], "construyes": "Un escenario con identidad propia."}, {"titulo": "Personaje y cámara", "aprendes": ["Personaje en tercera persona", "Controles y cámara", "Animaciones con Animation Blueprint"], "construyes": "Un personaje que recorre tu mundo."}, {"titulo": "Reglas con Blueprints", "aprendes": ["Puertas, plataformas e interruptores", "Objetos para recoger y metas", "Comunicación entre Blueprints"], "construyes": "La mecánica principal de tu juego."}, {"titulo": "Enemigos e interfaz", "aprendes": ["Enemigos que persiguen con navegación", "Vida, daño y reinicio", "Menús y marcador con UMG"], "construyes": "Un reto completo."}, {"titulo": "Iluminación y sonido", "aprendes": ["Luces, cielo y ambiente", "Partículas con Niagara", "Música y efectos"], "construyes": "Un nivel que se ve y se oye bien."}, {"titulo": "Optimizar y publicar", "aprendes": ["Medir el rendimiento", "Ajustar calidad para equipos modestos", "Empaquetar para Windows"], "construyes": "Tu juego 3D listo para compartir."}] },
+  /* fin Unreal */
+
   /* ---------- Juegos que estamos creando en Disco Studio ---------- */
   juegos: [
     { titulo: "Correo Nocturno", genero: "Puzle de ordenar", estado: "En desarrollo",
@@ -165,9 +171,9 @@ window.DISCE = {
      "enlace": "whatsapp", "canal", "ianews", una página ("curso-2d.html") o una sección ("#ruta"). */
   respuestas: [
     { pregunta: "¿Dónde encuentro los cursos?", detonantes: ["curso", "busc", "busqueda", "encontr", "donde veo", "temario", "programa"],
-      respuesta: "En la sección Cursos están Videojuegos 2D con Unity y Videojuegos en 3D con Unity. Entra a cada uno para ver su ruta de niveles.", enlace: "index.html#ruta", enlaceTexto: "Ver cursos" },
+      respuesta: "En la sección Cursos están 2D y 3D con Unity, y en preparación 2D y 3D con Unreal Engine. Entra a cada uno para ver su ruta de niveles.", enlace: "index.html#ruta", enlaceTexto: "Ver cursos" },
     { pregunta: "¿Cuánto cuesta?", detonantes: ["precio", "cuesta", "cuanto cuesta", "valor", "vale", "pagar", "pago", "cuota", "descuento", "plata"],
-      respuesta: "Curso 2D: $150.000 COP (3 cuotas de $50.000). Universitarios verificados: $120.000. Curso 3D: costará $220.000 COP (4 cuotas de $55.000) y $180.000 para universitarios verificados.", enlace: "whatsapp", enlaceTexto: "Preguntar por WhatsApp" },
+      respuesta: "Curso 2D con Unity: $150.000 COP (3 cuotas de $50.000). Universitarios verificados: $120.000. Curso 3D con Unity: costará $220.000 COP (4 cuotas de $55.000) y $180.000 para universitarios verificados. Los de Unreal están en preparación: precio por definir.", enlace: "whatsapp", enlaceTexto: "Preguntar por WhatsApp" },
     { pregunta: "¿Cómo me inscribo?", detonantes: ["inscri", "matricul", "entrar", "unirme", "apuntar", "registr", "como me inscribo"],
       respuesta: "La inscripción se acuerda por WhatsApp. Ahora no hay cupos: únete a la lista de espera y te avisamos cuando se abra un grupo.", enlace: "canal", enlaceTexto: "Lista de espera" },
     { pregunta: "¿Hay cupos?", detonantes: ["cupo", "disponib", "cuando empieza", "cuando inicia", "fecha", "proximo grupo", "lista de espera"],
@@ -175,17 +181,17 @@ window.DISCE = {
     { pregunta: "¿Necesito saber programar?", detonantes: ["programa", "programar", "saber", "experiencia", "desde cero", "principiante", "nunca he", "dificil"],
       respuesta: "No. El curso empieza desde cero y cada nivel suma una habilidad nueva a tu propio juego." },
     { pregunta: "¿Qué computador necesito?", detonantes: ["computador", "compu", "portatil", "pc", "requisito", "ram", "mac", "windows", "linux", "tablet", "celular"],
-      respuesta: "Un computador de escritorio o portátil (no tablet ni Chromebook) con Windows 10/11, macOS 13 o Ubuntu 22.04/24.04, mínimo 8 GB de RAM y mouse. Para el 3D recomendamos 16 GB." },
+      respuesta: "Un computador de escritorio o portátil (no tablet ni Chromebook) con Windows 10/11, macOS 13 o Ubuntu 22.04/24.04, mínimo 8 GB de RAM y mouse. Para el 3D recomendamos 16 GB, y para los cursos con Unreal Engine, 16 GB y tarjeta gráfica dedicada." },
     { pregunta: "¿Las clases son virtuales?", detonantes: ["virtual", "presencial", "online", "en linea", "internet", "ciudad", "cucuta", "donde son"],
-      respuesta: "Sí, los cursos 2D y 3D son virtuales." },
+      respuesta: "Sí, todos los cursos, con Unity y con Unreal, son virtuales." },
     { pregunta: "¿Cuánto dura?", detonantes: ["dura", "duracion", "tiempo", "sesion", "semana", "mes", "horario", "hora"],
-      respuesta: "Curso 2D: 8 semanas, 16 sesiones de 2 horas, sábados de 9:00 a. m. a 1:00 p. m. Curso 3D: 10 semanas, 20 sesiones, sábados de 2:00 a 6:00 p. m. (hora de Colombia).", enlace: "index.html#ruta", enlaceTexto: "Ver cursos" },
+      respuesta: "Curso 2D con Unity: 8 semanas, 16 sesiones de 2 horas, sábados de 9:00 a. m. a 1:00 p. m. Curso 3D con Unity: 10 semanas, 20 sesiones, sábados de 2:00 a 6:00 p. m. (hora de Colombia). Los de Unreal están en preparación: horario por definir.", enlace: "index.html#ruta", enlaceTexto: "Ver cursos" },
     { pregunta: "¿Hay clase gratis?", detonantes: ["gratis", "prueba", "clase gratis", "sin costo", "muestra", "universitario"],
       respuesta: "Si eres estudiante universitario y lo demuestras con carné o certificado de estudios vigente, tu primera clase es gratis. Escríbenos para agendarla.", enlace: "whatsapp", enlaceTexto: "Agendar por WhatsApp" },
     { pregunta: "¿Entregan certificado?", detonantes: ["certificado del curso", "certificado", "diploma", "constancia"],
       respuesta: "En la página no anunciamos certificado. Si lo necesitas, pregúntanos por WhatsApp antes de inscribirte.", enlace: "whatsapp", enlaceTexto: "Preguntar por WhatsApp" },
     { pregunta: "¿Qué programas se usan?", detonantes: ["unity", "blender", "herramienta", "software", "que programa", "instalar", "motor"],
-      respuesta: "Unity 6.3 LTS para los juegos y Blender 5.2 LTS para modelar en 3D. Ambos se pueden usar gratis para aprender." },
+      respuesta: "Unity 6.3 LTS para los juegos y Blender 5.2 LTS para modelar en 3D. Los cursos en preparación usan Unreal Engine 5. Todos se pueden usar gratis para aprender." },
     { pregunta: "¿Puedo pedir reembolso?", detonantes: ["reembolso", "devol", "devuelv", "devuelven la plata", "retir", "retract", "cancel", "aplaz", "arrepent"],
       respuesta: "Puedes retractarte en 5 días hábiles si las clases no han empezado. Si te retiras después, pagas solo hasta donde llegaste.", enlace: "terminos.html#reembolsos", enlaceTexto: "Ver las condiciones" },
     { pregunta: "¿Qué hay de nuevo en IA?", detonantes: ["noticia", "novedad", "nuevo en ia", "inteligencia artificial", "chatgpt", "openai", "gemini", "tecnologia", "ia news", "actualidad"],
@@ -215,7 +221,7 @@ window.DISCE = {
     { palabras: ["prefabs", "prefab"], titulo: "Prefab", texto: "Un objeto guardado como molde para usarlo muchas veces. Si cambias el molde, cambian las copias." },
     { palabras: ["Sprite Editor"], titulo: "Sprite Editor", texto: "El editor de Unity para recortar una imagen en piezas que puedes usar en tu juego." },
     { palabras: ["low poly"], titulo: "Low poly", texto: "Modelos 3D con pocas caras. Se ven con un estilo facetado y son ligeros para el computador." },
-    { palabras: ["FBX"], titulo: "FBX", texto: "Un formato de archivo para llevar modelos y animaciones 3D de Blender a Unity." },
+    { palabras: ["FBX"], titulo: "FBX", texto: "Un formato de archivo para llevar modelos y animaciones 3D de Blender a un motor como Unity o Unreal." },
     { palabras: ["Blend Trees"], titulo: "Blend Tree", texto: "Una forma de mezclar animaciones suavemente, por ejemplo entre caminar y correr." },
     { palabras: ["universitarios verificados", "estudiante universitario"], titulo: "Universitario verificado", texto: "Estudiante que lo demuestra con su carné o certificado de estudios vigente." },
     { palabras: ["derecho de retracto", "retractarte"], titulo: "Derecho de retracto", texto: "Puedes arrepentirte de la inscripción en los primeros 5 días hábiles, si las clases no han empezado.", enlace: "terminos.html#reembolsos", enlaceTexto: "Ver reembolsos" },
@@ -225,10 +231,10 @@ window.DISCE = {
   /* ---------- Preguntas frecuentes ---------- */
   faq: [
     { p: "¿Necesito saber programar?", r: "No. El curso empieza desde cero y cada nivel suma una habilidad nueva a tu propio juego." },
-    { p: "¿El curso es presencial o virtual?", r: "Los dos cursos, 2D y 3D, son virtuales." },
+    { p: "¿El curso es presencial o virtual?", r: "Todos los cursos, con Unity y con Unreal, son virtuales." },
     { p: "¿Cuánto cuesta?", r: "El curso Videojuegos 2D con Unity completo (7 niveles) cuesta $150.000 COP y puedes pagarlo en 3 cuotas de $50.000. Si eres estudiante universitario y lo demuestras con tu carné o certificado de estudios vigente, pagas $120.000. El curso Videojuegos en 3D con Unity costará $220.000 COP (o 4 cuotas de $55.000) y $180.000 para universitarios verificados." },
     { p: "¿Hay cupos disponibles?", r: "En este momento no hay cupos. Únete a la lista de espera en WhatsApp y te avisamos cuando se abra el próximo grupo." },
-    { p: "¿Qué computador necesito?", r: "Un computador de escritorio o portátil (no tablet ni Chromebook) con Windows 10/11, macOS 13 o Ubuntu 22.04/24.04, al menos 8 GB de RAM y mouse. Para el curso 3D recomendamos 16 GB de RAM porque usamos Unity y Blender. Trabajamos con Unity 6.3 LTS y Blender 5.2 LTS, ambos gratis." },
+    { p: "¿Qué computador necesito?", r: "Un computador de escritorio o portátil (no tablet ni Chromebook) con Windows 10/11, macOS 13 o Ubuntu 22.04/24.04, al menos 8 GB de RAM y mouse. Para el curso 3D recomendamos 16 GB de RAM porque usamos Unity y Blender. Trabajamos con Unity 6.3 LTS y Blender 5.2 LTS, ambos gratis. Para los cursos con Unreal Engine recomendamos 16 GB de RAM y tarjeta gráfica dedicada." },
     { p: "¿Cómo funcionan las clases gratis?", r: "Muy pronto publicaremos videos cortos y sin costo en nuestras redes para que conozcas cómo enseñamos. Además, si eres estudiante universitario y lo demuestras con tu carné o certificado de estudios vigente, tu primera clase es gratis: escríbenos por WhatsApp para agendarla." }
   ]
 };
