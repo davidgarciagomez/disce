@@ -201,6 +201,7 @@ window.videoDisco = async function () {
       const pregunta = suave(tramo(t, 7.0, 7.5)) * (1 - fin);
       texto("¿Qué quieres", 250, 104, CREMA, pregunta);
       texto("crear?", 375, 124, CLARO, pregunta);
+      texto("Unity · Unreal · Blender", 1650, 64, CREMA, pregunta);
 
       tarjeta(t, 0, "Sprites", () => { x.imageSmoothingEnabled = false; encajar(heroe, 180, -45); x.imageSmoothingEnabled = true; });
       tarjeta(t, 1, "Modelos 3D", () => cubo(t));
@@ -219,6 +220,7 @@ window.videoDisco = async function () {
       x.restore();
       texto("Disco Studio", 1180, 132, CREMA, suave(tramo(t, 10.3, 10.8)));
       texto("Videojuegos 2D y 3D", 1320, 64, CLARO, suave(tramo(t, 10.6, 11.1)), 500);
+      texto("Unity · Unreal · Blender", 1430, 50, CREMA, suave(tramo(t, 10.9, 11.4)), 500);
     }
   }
   return { lienzo, cuadro, FPS, TOTAL };

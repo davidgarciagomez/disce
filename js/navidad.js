@@ -2,6 +2,8 @@
    Disco Studio · temporada navideña (se activa sola por fecha)
    Del 1 de diciembre al 6 de enero (Reyes). Para verla fuera de
    temporada: agrega ?navidad=1 a la dirección.
+   - Del 30 de diciembre al 6 de enero la tarjeta saluda el Año Nuevo
+     y deja compartir el saludo (para probarlo antes: ?anonuevo=1).
    - Ícono de la pestaña con Disco y su bufanda.
    - Nieve suave (se apaga en el engranaje y con "reducir movimiento").
    - En el inicio, una tarjeta de saludo de Disco.
@@ -13,7 +15,11 @@
   const m = hoy.getMonth(), d = hoy.getDate();
   const enTemporada = m === 11 || (m === 0 && d <= 6);
   const forzada = /[?&]navidad=1\b/.test(location.search);
-  if (!enTemporada && !forzada) return;
+  const pruebaAnio = /[?&]anonuevo=1\b/.test(location.search);
+  // El saludo lleva el 2027 dibujado: solo sale en ese cambio de año
+  const a = hoy.getFullYear();
+  const anioNuevo = pruebaAnio || (a === 2026 && m === 11 && d >= 30) || (a === 2027 && m === 0 && d <= 6);
+  if (!enTemporada && !forzada && !pruebaAnio) return;
 
   const raiz = document.documentElement;
   raiz.classList.add("es-navidad");
@@ -37,9 +43,41 @@
     const p = document.createElement("p");
     p.textContent = "Disco ya prendió sus velitas. Que este diciembre venga lleno de luz, descanso y muchas ganas de crear.";
     texto.append(titulo, p);
+    if (anioNuevo) saludarAnio(t, img, titulo, p, texto);
     t.append(img, texto); // fijo hasta el 6 de enero
     // Después de la portada: así el título sigue siendo lo primero que se ve
     portada.querySelector(".hero__split").after(t);
+  }
+
+  /* ---------- Saludo de Año Nuevo, con botón para compartirlo ---------- */
+  function saludarAnio(t, img, titulo, p, texto) {
+    const VISTA = "assets/img/ano-nuevo.webp", ARCHIVO = "assets/img/ano-nuevo.png", WEB = "https://discostudio.vercel.app/";
+    t.classList.add("navidad-tarjeta--anio");
+    img.src = VISTA;
+    img.alt = "Saludo de Disco Studio: ¡Feliz 2027!, con Disco y fuegos artificiales";
+    img.width = 1080;
+    img.height = 1350;
+    titulo.textContent = "¡Feliz 2027!";
+    p.textContent = "Que este año salga tu primer juego.";
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "navidad-compartir";
+    boton.textContent = "Compartir saludo";
+    // La imagen se prepara antes: el menú de compartir solo abre justo al tocar
+    let archivo = null;
+    fetch(ARCHIVO).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) archivo = new File([b], "feliz-2027-disco-studio.png", { type: "image/png" }); }).catch(() => {});
+    boton.addEventListener("click", async () => {
+      if (archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+        try { await navigator.share({ files: [archivo], text: "¡Feliz 2027! " + WEB }); } catch (e) { /* la persona cerró el menú */ }
+        return;
+      }
+      const a = document.createElement("a");          // sin menú de compartir: se descarga
+      a.href = ARCHIVO;
+      a.download = "feliz-2027-disco-studio.png";
+      a.click();
+      boton.textContent = "Imagen descargada";
+    });
+    texto.append(boton);
   }
 
   /* ---------- Luces colgadas en la sección de cursos ---------- */

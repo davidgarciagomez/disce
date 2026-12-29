@@ -8,7 +8,7 @@ window.discoWeb = async function () {
   const cara = (lado) => {
     const [c, x] = lienzo(lado), r = lado / 2;
     x.fillStyle = "#FFAE6B"; x.beginPath(); x.arc(r, r, r, 0, 7); x.fill(); x.clip();
-    x.translate(r, r * 1.06); x.scale(r / 140, r / 140); x.translate(-200, -160); window.disco2d(x, { camiseta: "oscura" });
+    x.translate(r, r * 1.03); x.scale(r / 162, r / 162); x.translate(-200, -160); window.disco2d(x, { camiseta: "oscura", brazo: 1.4 });
     return c;
   };
   const piezas = {

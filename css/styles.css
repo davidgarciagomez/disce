@@ -1260,3 +1260,10 @@ html[data-theme="dark"] .ttitulo { color: #FFC499; }
 }
 html:not([data-theme="dark"]) .dot:not([aria-current="true"]) span { background: #B34700; }
 .course-hero__arte[src$=".svg"] { border-radius: 26px; }
+/* Botón flotante en celular: solo la cara de Disco, centrada */
+@media (max-width: 480px) { .asist-btn { width: 56px; height: 56px; min-height: 56px; padding: 0; justify-content: center; gap: 0; } }
+/* Año Nuevo (js/navidad.js) */
+.navidad-tarjeta.navidad-tarjeta--anio img { width: 132px; }
+.navidad-compartir { margin-top: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--grad); color: var(--sobre-acento); font: 700 14px var(--font); cursor: pointer; }
+@media (max-width: 420px) { .navidad-tarjeta.navidad-tarjeta--anio img { width: 96px; } }
+.navidad-compartir:focus-visible { outline-color: #FFB17D; }
