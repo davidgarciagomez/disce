@@ -1,3 +1,5 @@
+# precio y horario publicados (no borrar al regenerar)
+PRECIOS = {'unreal2d': ('<dd>8 semanas · 16 sesiones de 2 h<br><small>Incluye el proyecto final</small></dd>', '<dd>Domingos, 9:00 a. m. – 1:00 p. m.<br><small>Hora de Colombia</small></dd>', '<dd>$150.000 COP<br><small>o 3 cuotas de $50.000</small><br><small>Universitarios verificados: $120.000</small></dd>'), 'unreal3d': ('<dd>10 semanas · 20 sesiones de 2 h<br><small>Incluye el proyecto final</small></dd>', '<dd>Domingos, 2:00 – 6:00 p. m.<br><small>Hora de Colombia</small></dd>', '<dd>$220.000 COP<br><small>o 4 cuotas de $55.000</small><br><small>Universitarios verificados: $180.000</small></dd>')}
 # Disco Studio · arma los cursos de Unreal (datos, páginas y arte). Uso: python herramientas/cursos_unreal.py
 # Las páginas salen de curso-2d.html: si cambia su cabecera o pie, vuelve a ejecutarlo.
 import json, pathlib, re
@@ -40,7 +42,9 @@ CURSOS = {
 c = leer('data/contenido.js')
 c = re.sub(r'\n  /\* ---------- Cursos de Unreal.*?/\* fin Unreal \*/\n', '\n', c, flags=re.S)
 bloque = '\n  /* ---------- Cursos de Unreal (en preparación; los arma herramientas/cursos_unreal.py) ---------- */\n'
+SESIONES = {'unreal2d': [2,2,3,2,2,3,2], 'unreal3d': [2,3,2,3,3,3,2,2]}
 for k, v in CURSOS.items():
+    v['niveles'] = [{'duracion': f'{n} sesiones', **nivel} for n, nivel in zip(SESIONES[k], v['niveles'])]
     bloque += f'  curso{k}: {{ video: "", niveles: {json.dumps(v["niveles"], ensure_ascii=False)} }},\n'
 bloque += '  /* fin Unreal */\n'
 marca = '\n  /* ---------- Juegos que estamos creando'
@@ -92,9 +96,9 @@ for k, v in CURSOS.items():
     s = cambiar(s, '<h3 class="levels__count">7 niveles</h3>', f'<h3 class="levels__count">{n} niveles</h3>')
     s = cambiar(s, '<span class="badge badge--off">Sin cupos disponibles</span>\n          </div>', '<span class="badge badge--off">En preparación</span>\n          </div>')
     s = cambiar(s, '<dd class="off">Sin cupos disponibles</dd>', '<dd class="off">En preparación</dd>')
-    s = bloque_re(s, r'<dd>8 semanas.*?</dd>', '<dd>Por definir</dd>')
-    s = bloque_re(s, r'<dd>Sábados.*?</dd>', '<dd>Por definir</dd>')
-    s = bloque_re(s, r'<dd>\$150\.000 COP.*?</dd>', '<dd>Por definir</dd>')
+    s = bloque_re(s, r'<dd>8 semanas.*?</dd>', PRECIOS[k][0])
+    s = bloque_re(s, r'<dd>Sábados.*?</dd>', PRECIOS[k][1])
+    s = bloque_re(s, r'<dd>\$150\.000 COP.*?</dd>', PRECIOS[k][2])
     s = cambiar(s, '<dd>Desde cero</dd></div>', f'<dd>Desde cero</dd></div>\n            <div class="spec__item"><dt><span class="spec__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2.8 2.8 0 0 1-4-4z"/></svg></span>Herramientas</dt><dd>{v["herramientas"]}<br><small>Recomendado: 16 GB de RAM y tarjeta gráfica dedicada</small></dd></div>')
     s = cambiar(s, 'Avísame cuando haya cupos', 'Avísame cuando se abra')
     s = bloque_re(s, r'\n\n      <!-- Bitácora.*?</section>\n    </div>', '\n    </div>')
