@@ -374,6 +374,10 @@
   const canal = /^https:\/\//i.test(canalRaw) ? canalRaw : "";
   const wa = canal || chat("Hola, quiero unirme a la lista de espera de Disco Studio.");
   const chatDirecto = chat("Hola, tengo una pregunta sobre los cursos de Disco Studio.");
+  document.querySelectorAll("[data-chat]").forEach((a) => {
+    const url = chat(a.dataset.chat) || wa;
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  });
   if (wa) document.querySelectorAll("[data-lista-espera]").forEach((a) => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
   if (wa) {
     $("#linkWhatsapp").href = wa; $("#linkWhatsapp").hidden = false;

@@ -195,6 +195,8 @@ window.DISCE = {
       respuesta: "Unity 6.3 LTS para los juegos y Blender 5.2 LTS para modelar en 3D. Los cursos en preparación usan Unreal Engine 5. Todos se pueden usar gratis para aprender." },
     { pregunta: "¿Puedo pedir reembolso?", detonantes: ["reembolso", "devol", "devuelv", "devuelven la plata", "retir", "retract", "cancel", "aplaz", "arrepent"],
       respuesta: "Puedes retractarte en 5 días hábiles si las clases no han empezado. Si te retiras después, pagas solo hasta donde llegaste.", enlace: "terminos.html#reembolsos", enlaceTexto: "Ver las condiciones" },
+    { pregunta: "¿Hacen páginas web?", detonantes: ["pagina web", "paginas web", "sitio web", "web", "landing", "tienda en linea", "portafolio"],
+      respuesta: "Sí. Hacemos páginas de presentación, sitios con varias secciones y aplicaciones web, y también te enseñamos a hacerlas. Cuéntanos tu proyecto.", enlace: "index.html#web", enlaceTexto: "Ver páginas web" },
     { pregunta: "¿Qué hay de nuevo en IA?", detonantes: ["noticia", "novedad", "nuevo en ia", "inteligencia artificial", "chatgpt", "openai", "gemini", "tecnologia", "ia news", "actualidad"],
       respuesta: "En IA News, nuestro sitio hermano, te contamos cada día lo último en inteligencia artificial y tecnología, explicado claro.", enlace: "ianews", enlaceTexto: "Ir a IA News" },
     { pregunta: "¿Cómo los contacto?", detonantes: ["contact", "whatsapp", "correo", "email", "telefono", "numero", "hablar", "instagram", "redes"],

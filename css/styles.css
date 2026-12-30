@@ -1267,3 +1267,8 @@ html:not([data-theme="dark"]) .dot:not([aria-current="true"]) span { background:
 .navidad-compartir { margin-top: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--grad); color: var(--sobre-acento); font: 700 14px var(--font); cursor: pointer; }
 @media (max-width: 420px) { .navidad-tarjeta.navidad-tarjeta--anio img { width: 96px; } }
 .navidad-compartir:focus-visible { outline-color: #FFB17D; }
+/* Páginas web */
+.web-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 30px; text-align: left; }
+.web-cards .web-cards__ideal { margin-top: 12px; font-size: 14px; font-weight: 700; }
+.web-acciones { display: flex; justify-content: center; margin-top: 28px; }
+@media (max-width: 800px) { .web-cards { grid-template-columns: 1fr; } }
