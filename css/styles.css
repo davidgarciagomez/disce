@@ -1287,10 +1287,6 @@ html[data-theme="dark"] .free-card--soon .free-card__play { color: #FFBB8E; }
 .titulo-dicho .palabra { display: inline-block; opacity: 0; transform: translateY(.5em); transition: opacity .5s ease, transform .5s ease; }
 .titulo-dicho.is-dicho .palabra { opacity: 1; transform: none; }
 .iman { will-change: transform; transition: transform .18s ease-out, box-shadow .2s; }
-.fondo-px { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.fondo-px img { position: absolute; will-change: transform; }
-.con-px { position: relative; overflow: hidden; }
-.con-px > .wrap, .con-px > .hero__inner { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .cinta__pista { animation: none; width: 100%; flex-wrap: wrap; justify-content: center; } .cinta__lista { flex-wrap: wrap; justify-content: center; } .cinta__lista[aria-hidden] { display: none; } }
 @media print { .titulo-dicho .palabra { opacity: 1; transform: none; } }
 .free-card--soon .free-card__play svg path { fill: none; }

@@ -1,7 +1,7 @@
 /* =========================================================
    Disco Studio · efectos de la portada
    Cinta que se desliza, títulos que aparecen palabra por palabra,
-   botones "imán" y, en prueba (?parallax=1), fondo con parallax.
+   y botones "imán".
    Con "reducir movimiento" activado nada se mueve.
    ========================================================= */
 (function () {
@@ -65,40 +65,4 @@
       b.addEventListener("pointerleave", () => { b.style.transform = ""; });
     });
   }
-
-  /* ---------- Parallax (en prueba: se ve con ?parallax=1, sin nieve) ---------- */
-  if (!/[?&]parallax=1\b/.test(location.search)) return;
-  const piezas = [];
-  const FIGURAS = ["cristal", "caja", "esfera"];
-  ["inicio", "ruta", "juegos", "web", "gratis"].forEach((id, s) => {
-    const seccion = document.getElementById(id);
-    if (!seccion) return;
-    const capa = crear("div", "fondo-px");
-    capa.setAttribute("aria-hidden", "true");
-    [[4, 14, 70, 0.45], [88, 22, 96, 0.25], [12, 72, 44, 0.7], [78, 76, 58, 0.55], [48, 6, 30, 0.85], [94, 58, 34, 0.75]].forEach(([x, y, lado, rapidez], i) => {
-      const img = new Image();
-      img.src = "assets/img/carrusel-unreal-" + FIGURAS[(i + s) % 3] + ".svg";
-      img.alt = "";
-      img.style.left = x + "%";
-      img.style.top = y + "%";
-      img.style.width = lado + "px";
-      img.style.opacity = String(0.2 + rapidez * 0.4);
-      capa.append(img);
-      piezas.push({ img, seccion, rapidez });
-    });
-    seccion.classList.add("con-px");
-    seccion.prepend(capa);
-  });
-  let pendiente = false;
-  function mover() {
-    pendiente = false;
-    piezas.forEach(({ img, seccion, rapidez }) => {
-      const r = seccion.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const d = Math.max(-160, Math.min(160, (r.top + r.height / 2 - innerHeight / 2) * rapidez));
-      img.style.transform = `translate3d(0, ${d.toFixed(0)}px, 0) rotate(${(d / 14).toFixed(1)}deg)`;
-    });
-  }
-  window.addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } }, { passive: true });
-  mover();
 })();
