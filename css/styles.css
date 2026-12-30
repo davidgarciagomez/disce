@@ -1272,3 +1272,31 @@ html:not([data-theme="dark"]) .dot:not([aria-current="true"]) span { background:
 .web-cards .web-cards__ideal { margin-top: 12px; font-size: 14px; font-weight: 700; }
 .web-acciones { display: flex; justify-content: center; margin-top: 28px; }
 @media (max-width: 800px) { .web-cards { grid-template-columns: 1fr; } }
+/* Clase gratis todavía sin video: un reloj, que no parezca un botón */
+.free-card--soon .free-card__play, html[data-theme="dark"] .free-card--soon .free-card__play { background: transparent; border: 2px dashed currentColor; color: var(--acento-texto); box-sizing: border-box; }
+html[data-theme="dark"] .free-card--soon .free-card__play { color: #FFBB8E; }
+/* Efectos de la portada (js/efectos.js) */
+.cinta { position: relative; display: flex; align-items: center; overflow: hidden; background: #161412; border-block: 1px solid rgba(255,129,36,.35); }
+.cinta__pista { display: flex; width: max-content; animation: cinta 28s linear infinite; }
+.cinta:hover .cinta__pista, .cinta.is-quieta .cinta__pista { animation-play-state: paused; }
+.cinta__lista { display: flex; margin: 0; padding: 0; list-style: none; }
+.cinta__lista li { display: flex; align-items: center; gap: 28px; padding: 14px 0 14px 28px; white-space: nowrap; font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #FFF7F0; }
+.cinta__lista li::after { content: "◆"; color: #FF8124; font-size: 10px; }
+.cinta__pausa { position: absolute; right: 0; top: 0; bottom: 0; width: 44px; border: 0; background: #161412; color: #FF8124; font-size: 12px; cursor: pointer; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+.titulo-dicho .palabra { display: inline-block; opacity: 0; transform: translateY(.5em); transition: opacity .5s ease, transform .5s ease; }
+.titulo-dicho.is-dicho .palabra { opacity: 1; transform: none; }
+.iman { will-change: transform; transition: transform .18s ease-out, box-shadow .2s; }
+.fondo-px { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fondo-px img { position: absolute; will-change: transform; }
+.con-px { position: relative; overflow: hidden; }
+.con-px > .wrap, .con-px > .hero__inner { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .cinta__pista { animation: none; width: 100%; flex-wrap: wrap; justify-content: center; } .cinta__lista { flex-wrap: wrap; justify-content: center; } .cinta__lista[aria-hidden] { display: none; } }
+@media print { .titulo-dicho .palabra { opacity: 1; transform: none; } }
+.free-card--soon .free-card__play svg path { fill: none; }
+/* ajustes de la revisión de efectos */
+.titulo-dicho .hl .palabra { background-image: inherit; -webkit-background-clip: text; background-clip: text; }
+.cinta__lista { flex-shrink: 0; min-width: 100vw; justify-content: space-around; }
+.cinta__pausa:focus-visible { outline: 3px solid #FFB17D; outline-offset: -4px; }
+@media (hover: none) { .cinta:hover:not(.is-quieta) .cinta__pista { animation-play-state: running; } }
+@media (prefers-reduced-motion: reduce) { .cinta__lista { min-width: 0; flex-shrink: 1; justify-content: center; } }

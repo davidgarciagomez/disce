@@ -126,6 +126,7 @@
   /* ---------- Interruptor de nieve en el engranaje ---------- */
   const calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let nieveOn = leer("disce-nieve") ? leer("disce-nieve") === "si" : !calma;
+  if (/[?&]parallax=1\b/.test(location.search)) nieveOn = false;   // prueba del parallax sin nieve
   const panel = document.getElementById("ajustesPanel");
   let interruptor = null;
   if (panel) {
